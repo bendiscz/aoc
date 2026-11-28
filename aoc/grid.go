@@ -4,8 +4,6 @@ import (
 	"fmt"
 	"iter"
 	"math"
-
-	"golang.org/x/exp/constraints"
 )
 
 var (
@@ -191,7 +189,7 @@ func CopyVector[T ~byte](s Vector[T], line string) {
 	}
 }
 
-func ParseVectorDigits[T constraints.Integer](s Vector[T], line string) {
+func ParseVectorDigits[T IntegerNumber](s Vector[T], line string) {
 	for i, ch := range []byte(line) {
 		*s.At(i) = T(ch - '0')
 	}

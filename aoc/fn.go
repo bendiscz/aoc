@@ -5,13 +5,11 @@ import (
 	"strconv"
 	"strings"
 	"unicode"
-
-	"golang.org/x/exp/constraints"
 )
 
 const Hex = "0123456789abcdef"
 
-func Mod[T constraints.Integer](a, b T) T {
+func Mod[T IntegerNumber](a, b T) T {
 	a %= b
 	if a >= 0 {
 		return a
@@ -22,7 +20,7 @@ func Mod[T constraints.Integer](a, b T) T {
 	return a + b
 }
 
-func Abs[T constraints.Signed](x T) T {
+func Abs[T SignedNumber](x T) T {
 	if x >= 0 {
 		return x
 	} else {
@@ -30,7 +28,7 @@ func Abs[T constraints.Signed](x T) T {
 	}
 }
 
-func Sign[T constraints.Signed](x T) T {
+func Sign[T SignedNumber](x T) T {
 	if x == 0 {
 		return 0
 	} else if x > 0 {
@@ -40,14 +38,14 @@ func Sign[T constraints.Signed](x T) T {
 	}
 }
 
-func GCD[T constraints.Integer](a, b T) T {
+func GCD[T IntegerNumber](a, b T) T {
 	for b != 0 {
 		a, b = b, a%b
 	}
 	return a
 }
 
-func GCDExt[T constraints.Integer](a, b T) (T, T, T) {
+func GCDExt[T IntegerNumber](a, b T) (T, T, T) {
 	if a == 0 {
 		return b, 0, 1
 	}
@@ -55,7 +53,7 @@ func GCDExt[T constraints.Integer](a, b T) (T, T, T) {
 	return gcd, y - (b/a)*x, x
 }
 
-func LCM[T constraints.Integer](a, b T) T {
+func LCM[T IntegerNumber](a, b T) T {
 	return a / GCD(a, b) * b
 }
 

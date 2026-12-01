@@ -1,6 +1,9 @@
 package main
 
 import (
+	"cmp"
+	"slices"
+
 	. "github.com/bendiscz/aoc/aoc"
 )
 
@@ -9,7 +12,27 @@ const (
 	day     = 1
 	example = `
 
-<paste here>
+57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76
 
 `
 )
@@ -18,38 +41,24 @@ func main() {
 	Run(year, day, example, solve)
 }
 
-// --- grid
-
-type cell struct {
-	ch byte
-	m  bool
-}
-
-func (c cell) String() string { return string(c.ch) }
-
-type grid struct {
-	*Matrix[cell]
-}
-
-// --- solve
-
 func solve(p *Problem) {
-	s1, s2 := 0, 0
+	s1, s2 := 1, 1
 
-	// --- grid
-	g := &grid{Matrix: NewMatrix[cell](Rectangle(len(p.PeekLine()), 0))}
+	f := map[int]int{}
 	for p.NextLine() {
-		ParseVectorFunc(g.AppendRow(), p.Line(), func(b byte) cell {
-			return cell{ch: b}
-		})
+		f[ParseInt(p.Line())]++
 	}
 
-	// --- line by line
-	for p.NextLine() {
-		l := p.Line()
-		f := ParseInts(p.Line())
+	type count struct{ k, v int }
+	s := []count(nil)
+	for k, v := range f {
+		s = append(s, count{k, v})
+	}
+	slices.SortFunc(s, func(a, b count) int { return cmp.Compare(a.v, b.v) })
 
-		_, _ = l, f
+	for i := range 3 {
+		s1 *= s[len(s)-i-1].k
+		s2 *= s[i].k
 	}
 
 	p.PartOne(s1)

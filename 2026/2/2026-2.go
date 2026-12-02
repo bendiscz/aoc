@@ -1,6 +1,10 @@
 package main
 
 import (
+	"cmp"
+	"slices"
+	"strings"
+
 	. "github.com/bendiscz/aoc/aoc"
 )
 
@@ -9,7 +13,7 @@ const (
 	day     = 2
 	example = `
 
-<paste here>
+vrvbvg
 
 `
 )
@@ -18,40 +22,34 @@ func main() {
 	Run(year, day, example, solve)
 }
 
-// --- grid
-
-type cell struct {
-	ch byte
-	m  bool
-}
-
-func (c cell) String() string { return string(c.ch) }
-
-type grid struct {
-	*Matrix[cell]
-}
-
-// --- solve
-
 func solve(p *Problem) {
-	s1, s2 := 0, 0
+	l1 := p.ReadLine()
+	p.PartOne(distance(l1))
+	l2 := []byte(l1)
+	slices.SortFunc(l2, func(a, b byte) int { return cmp.Compare(order(a), order(b)) })
+	p.PartTwo(distance(string(l2)))
+}
 
-	// --- grid
-	g := &grid{Matrix: NewMatrix[cell](Rectangle(len(p.PeekLine()), 0))}
-	for p.NextLine() {
-		ParseVectorFunc(g.AppendRow(), p.Line(), func(b byte) cell {
-			return cell{ch: b}
-		})
+const P = "roygbv"
+
+func distance(l string) int {
+	d, k := 0, 0
+	for i := range len(l) {
+		ch := l[i]
+		for {
+			k = (k + 1) % len(P)
+			d++
+			if P[k] == ch {
+				break
+			}
+		}
 	}
+	return d
+}
 
-	// --- line by line
-	for p.NextLine() {
-		l := p.Line()
-		f := ParseInts(p.Line())
-
-		_, _ = l, f
+func order(ch byte) int {
+	if ch == 'r' {
+		return 0
 	}
-
-	p.PartOne(s1)
-	p.PartTwo(s2)
+	return 6 - strings.IndexByte(P, ch)
 }

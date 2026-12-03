@@ -50,7 +50,7 @@ func solve(p *Problem) {
 		}
 		for dx := 1; dx < g.Dim.X-p1.X; dx++ {
 			for dy := 0; dy < g.Dim.Y-p1.Y; dy++ {
-				d1, d2 := XY{dx, dy}, XY{-dy, dx}
+				d1, d2 := P(dx, dy), P(-dy, dx)
 				p2, p3, p4 := p1.Add(d1), p1.Add(d2), p1.Add(d1).Add(d2)
 				if g.Dim.HasInside(p3) && g.Dim.HasInside(p4) &&
 					g.At(p2).ch == '#' && g.At(p3).ch == '#' && g.At(p4).ch == '#' {

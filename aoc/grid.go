@@ -8,6 +8,7 @@ import (
 
 var (
 	XY0 = XY{0, 0}
+	P0  = XY0
 
 	PosX = XY{1, 0}
 	NegX = XY{-1, 0}

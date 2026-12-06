@@ -1,6 +1,7 @@
 package main
 
 import (
+	"math"
 	"slices"
 
 	. "github.com/bendiscz/aoc/aoc"
@@ -27,17 +28,16 @@ func main() {
 }
 
 type node struct {
-	g     graph
-	id    int
-	neigh []int
-	coord XY
+	id int
+	nb []int
+	xy XY
 }
 
 func (n *node) add(x int) {
-	if slices.Contains(n.neigh, x) {
+	if slices.Contains(n.nb, x) {
 		return
 	}
-	n.neigh = append(n.neigh, x)
+	n.nb = append(n.nb, x)
 }
 
 type graph map[int]*node
@@ -45,7 +45,7 @@ type graph map[int]*node
 func (g graph) get(id int) *node {
 	n := g[id]
 	if n == nil {
-		n = &node{g: g, id: id}
+		n = &node{id: id}
 		g[id] = n
 	}
 	return n
@@ -66,64 +66,47 @@ func solve(p *Problem) {
 
 	computeCoordinates(g)
 
-	dim := XY0
+	dim := int(math.Sqrt(float64(len(g))))
 	for _, n := range g {
-		dim = MaxXY(dim, n.coord)
-	}
-	for _, n := range g {
-		if n.coord == P(dim.X/2+1, dim.Y/2+1) {
+		if n.xy == P(dim/2+1, dim/2+1) {
 			p.PartOne(n.id)
 			break
 		}
 	}
 
-	if !p.Example() {
-		c := []XY{
-			g.get(2026).coord,
-			g.get(1).coord,
-			g.get(2).coord,
-			g.get(3).coord,
-		}
+	var anchors []XY
+	var id int
+	if p.Example() {
+		anchors = []XY{P(11, 20), P(10, 22), P(12, 20)}
+		id = 7
+	} else {
+		anchors = []XY{P(47, 30), P(29, 59), P(56, 35)}
+		id = 2026
+	}
 
-	loop:
-		for range 2 {
-			for range 4 {
-				if c0, ok := test(c); ok {
-					p.PartTwo(c0)
-					break loop
-				}
-				rot(c)
+	c := []XY{g.get(id).xy, g.get(1).xy, g.get(2).xy, g.get(3).xy}
+	for range 2 {
+		for range 4 {
+			b := anchors[0].Sub(c[1])
+			if c[2].Add(b) == anchors[1] && c[3].Add(b) == anchors[2] {
+				p.PartTwo(c[0].Add(b))
+				return
 			}
-			flip(c)
+			for i := range c {
+				c[i] = c[i].RotL()
+			}
+		}
+		for i := range c {
+			c[i] = c[i].Trans()
 		}
 	}
-}
-
-func rot(c []XY) {
-	for i := range c {
-		c[i] = c[i].RotL()
-	}
-}
-
-func flip(c []XY) {
-	for i := range c {
-		c[i] = c[i].Trans()
-	}
-}
-
-func test(c []XY) (XY, bool) {
-	b := P(47, 30).Sub(c[1])
-	if c[2].Add(b) == P(29, 59) && c[3].Add(b) == P(56, 35) {
-		return c[0].Add(b), true
-	}
-	return XY0, false
 }
 
 func computeCoordinates(g graph) {
 	var n0 *node
 	// find a corner
 	for _, n := range g {
-		if len(n.neigh) == 2 {
+		if len(n.nb) == 2 {
 			n0 = n
 			break
 		}
@@ -134,16 +117,16 @@ func computeCoordinates(g graph) {
 	}
 
 	// first row
-	n0.coord = P(1, 1)
-	for x, n := 2, g.get(n0.neigh[0]); ; x++ {
-		n.coord = P(x, 1)
+	n0.xy = P(1, 1)
+	for x, n := 2, g.get(n0.nb[0]); ; x++ {
+		n.xy = P(x, 1)
 
-		if len(n.neigh) == 2 {
+		if len(n.nb) == 2 {
 			break
 		}
-		for _, i := range n.neigh {
+		for _, i := range n.nb {
 			n2 := g.get(i)
-			if len(n2.neigh) < 4 && n2.coord == XY0 {
+			if len(n2.nb) < 4 && n2.xy == P0 {
 				n = n2
 				break
 			}
@@ -154,9 +137,9 @@ func computeCoordinates(g graph) {
 	for y := 2; ; y++ {
 		// find the start of the row
 		ok := false
-		for _, i := range n0.neigh {
+		for _, i := range n0.nb {
 			n := g.get(i)
-			if n.coord == XY0 {
+			if n.xy == P0 {
 				n0 = n
 				ok = true
 				break
@@ -169,19 +152,18 @@ func computeCoordinates(g graph) {
 		}
 
 		// follow the row
-		for x, n := 1, n0; ; x++ {
-			n.coord = P(x, y)
-
-			ok := false
-			for _, i := range n.neigh {
+		for x, n, ok := 1, n0, true; ok; x++ {
+			n.xy = P(x, y)
+			ok = false
+			for _, i := range n.nb {
 				n2 := g.get(i)
-				if n2.coord != XY0 {
+				if n2.xy != P0 {
 					continue
 				}
 
 				c := 0
-				for _, j := range n2.neigh {
-					if g.get(j).coord != XY0 {
+				for _, j := range n2.nb {
+					if g.get(j).xy != P0 {
 						c++
 					}
 				}
@@ -190,11 +172,6 @@ func computeCoordinates(g graph) {
 					ok = true
 					break
 				}
-			}
-
-			if !ok {
-				// end of row
-				break
 			}
 		}
 	}

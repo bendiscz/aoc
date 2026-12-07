@@ -23,6 +23,8 @@ func Ratio(x, y int) Rational {
 func (r Rational) N() int { return r.n }
 func (r Rational) D() int { return r.d + 1 }
 
+func (r Rational) IsZero() bool { return r.n == 0 }
+
 func (r Rational) IsInt() bool { return r.d == 0 }
 
 func (r Rational) ToFloat32() float32 {

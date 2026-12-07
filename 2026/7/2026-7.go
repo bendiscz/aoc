@@ -39,8 +39,8 @@ func solve(p *Problem) {
 }
 
 type row struct {
-	coef []float64
-	x, y float64
+	coef []float32
+	x, y float32
 }
 
 type indexMap struct {
@@ -79,7 +79,7 @@ func solveMatrixSystem(rules [][]string) map[string]XY {
 	m := make([]*row, n)
 	for i := range n {
 		m[i] = &row{}
-		m[i].coef = make([]float64, w)
+		m[i].coef = make([]float32, w)
 	}
 
 	// fill in the equations
@@ -89,15 +89,15 @@ func solveMatrixSystem(rules [][]string) map[string]XY {
 
 		switch f[2] {
 		case "at": // A is at 10606,13707
-			r.x = float64(ParseInt(f[3]))
-			r.y = float64(ParseInt(f[4]))
+			r.x = float32(ParseInt(f[3]))
+			r.y = float32(ParseInt(f[4]))
 		case "between": // D is between E and B
 			r.coef[imap.indices[f[3]]] = -0.5
 			r.coef[imap.indices[f[5]]] = -0.5
 		default: // C is -91,+60 from D
 			r.coef[imap.indices[f[5]]] = -1
-			r.x = float64(ParseInt(f[2]))
-			r.y = float64(ParseInt(f[3]))
+			r.x = float32(ParseInt(f[2]))
+			r.y = float32(ParseInt(f[3]))
 		}
 	}
 

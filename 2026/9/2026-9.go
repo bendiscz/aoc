@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"slices"
 
 	. "github.com/bendiscz/aoc/aoc"
@@ -88,9 +87,6 @@ var costs = [255]int{
 }
 
 func solve(p *Problem) {
-	s1, s2 := 0, 0
-
-	// --- grid
 	g := &grid{Matrix: NewMatrix[cell](Rectangle(len(p.PeekLine()), 0))}
 	for p.NextLine() {
 		ParseVectorFunc(g.AppendRow(), p.Line(), func(b byte) cell {
@@ -150,8 +146,7 @@ func solve(p *Problem) {
 		}
 	}
 
-	s1 = cost(g)
-	p.PartOne(s1)
+	p.PartOne(cost(g))
 
 	dots, hashes := 0, 0
 	for c := range g.Dim.All() {
@@ -163,28 +158,12 @@ func solve(p *Problem) {
 		}
 	}
 
-	//PrintGrid(g)
 	traces := findTraces(g)
-	//fmt.Printf("%+v\n", traces)
+	//traces = map[cdir]trace{}
 
-	//if fill2(g, dots, P0, PosX) {
-	//	s2 = cost(g)
-	//	p.PartTwo(s2)
-	//}
-
-	fmt.Printf("dim: %v, hashes: %v\n", g.Dim, hashes)
 	foo(g, P0, hashes, traces)
-	//bar(g, P0, NegY, 0, hashes, traces)
 
-	fmt.Printf("=================\n")
-
-	p.PartTwo(s2)
-	//os.Exit(1)
-}
-
-type state struct {
-	c, d XY
-	dots int
+	p.PartTwo(cost(g))
 }
 
 type cdir struct {
@@ -205,121 +184,8 @@ type step struct {
 	d  XY
 }
 
-var next = map[XY][]step{
-	PosX: {
-		{'-', PosX},
-		{'7', PosY},
-		{'J', NegY},
-	},
-	NegX: {
-		{'-', NegX},
-		{'F', PosY},
-		{'L', NegY},
-	},
-	PosY: {
-		{'|', PosY},
-		{'L', PosX},
-		{'J', NegX},
-	},
-	NegY: {
-		{'|', NegY},
-		{'F', PosX},
-		{'7', NegX},
-	},
-}
-
-func fill2(g *grid, dots int, c, d XY) bool {
-	//traces := findTraces(g)
-	//fmt.Printf("--- %d\n", dots)
-	//PrintGrid(g)
-	for {
-		c2 := c.Add(d)
-		if !g.Dim.HasInside(c2) {
-			return false
-		}
-		if c2 == P0 {
-			// back at start
-			return dots == 0
-		}
-
-		ch := g.At(c2).ch
-		if ch == '#' {
-			return false
-		}
-		if ch != '.' {
-			ds := dirs[ch]
-			var d2 XY
-			switch {
-			case d.Neg() == ds[0]:
-				d2 = ds[1]
-			case d.Neg() == ds[1]:
-				d2 = ds[0]
-			default:
-				return false
-			}
-			c, d = c2, d2
-		} else {
-			for _, n := range next[d] {
-				ok := true
-				for _, d3 := range HVDirs {
-					if d3 == n.d || d3 == d.Neg() {
-						continue
-					}
-
-					c3 := c2.Add(d3)
-					ch3 := byte('#')
-					if g.Dim.HasInside(c3) {
-						ch3 = g.At(c3).ch
-					}
-
-					ds2 := dirs[ch3]
-					if len(ds2) != 2 {
-						continue
-					}
-					if ds2[0] == d3.Neg() || ds2[1] == d3.Neg() {
-						ok = false
-						break
-					}
-				}
-
-				if !ok {
-					continue
-				}
-
-				g.At(c2).ch = n.ch
-				if fill2(g, dots-1, c2, n.d) {
-					return true
-				}
-				g.At(c2).ch = '.'
-			}
-			return false
-		}
-	}
-}
-
-func fill(g *grid, dots int) bool {
-	//traces := findTraces(g)
-	//fmt.Printf("%+v\n", traces)
-
-	states := Stack[state]{}
-	states.Push(state{P0, NegY, dots})
-	for states.Len() > 0 {
-		s := states.Pop()
-		c := s.c.Add(s.d)
-		if c == P0 && s.dots == 0 {
-			// solution found
-			return true
-		}
-
-		//ch := g.At()
-	}
-
-	return false
-}
-
 func findTraces(g *grid) map[cdir]trace {
 	traces := map[cdir]trace{}
-	g.At(P0).tr = true
 	for c := range g.Dim.All() {
 		cell := g.At(c)
 		if cell.tr || cell.ch == '.' || cell.ch == '#' {
@@ -370,7 +236,7 @@ func cost(g *grid) int {
 	return s
 }
 
-func foo(g *grid, pos XY, hashes int, traces map[cdir]trace) {
+func foo(g *grid, pos XY, hashes int, traces map[cdir]trace) bool {
 	// najdeme prvni free od pos, po radcich
 	// najdeme kandidaty
 	// pro kazdeho kandidata
@@ -392,9 +258,7 @@ func foo(g *grid, pos XY, hashes int, traces map[cdir]trace) {
 
 				if n, ok := checkCycle2(g, pos, traces); ok {
 					if n == g.Dim.X*g.Dim.Y-hashes {
-						fmt.Printf("FOUND!!!!!!!!!!!!!!!!!!!!!\n")
-						//PrintGrid(g)
-						fmt.Printf("cost: %d\n", cost(g))
+						return true
 					}
 				} else {
 					ok := true
@@ -404,8 +268,8 @@ func foo(g *grid, pos XY, hashes int, traces map[cdir]trace) {
 							break
 						}
 					}
-					if ok {
-						foo(g, pos, hashes, traces)
+					if ok && foo(g, pos, hashes, traces) {
+						return true
 					}
 				}
 
@@ -420,73 +284,8 @@ func foo(g *grid, pos XY, hashes int, traces map[cdir]trace) {
 			pos.X = 0
 			pos.Y++
 		}
-		if pos.Y == g.Dim.Y {
-			// vse je doplneno (kontrola cyklu)?
-			fmt.Printf("!!!!! DONE\n")
-			PrintGrid(g)
-			return
-		}
 	}
-}
-
-func bar(g *grid, pos, dir XY, n, hashes int, traces map[cdir]trace) {
-	// najdeme prvni free od pos, po radcich
-	// najdeme kandidaty
-	// pro kazdeho kandidata
-	//   doplnime
-	//   pustime fill do sirky - zapamatujeme si souradnice doplnenych
-	//   pokracujeme rekurzivne
-	//   vymazeme doplnene
-
-	//if pos.Y < 80 {
-	//fmt.Printf("--- diving in at %v\n", pos)
-	//PrintGrid(g)
-	//}
-
-	if n > 6000 {
-		fmt.Printf("recursing, n=%d\n", n)
-	}
-
-	for {
-		if g.At(pos).ch == '.' {
-			// fill and recursion
-			for _, ch := range candidates(g, pos) {
-				filled := tryFill(g, pos, ch)
-
-				bar(g, pos, dir, n, hashes, traces)
-
-				for _, c := range filled {
-					g.At(c).ch = '.'
-				}
-			}
-			break
-		}
-
-		if tr, ok := traces[cdir{pos, dir}]; ok {
-			pos = tr.out.c.Add(tr.out.d)
-			dir = tr.out.d
-			n += tr.n + 1
-			continue
-		}
-
-		ds := dirs[g.At(pos).ch]
-		if ds[0] == dir.Neg() {
-			dir = ds[1]
-		} else {
-			dir = ds[0]
-		}
-
-		pos = pos.Add(dir)
-		n++
-
-		if pos == P0 {
-			if n == g.Dim.X*g.Dim.Y-hashes {
-				fmt.Printf("!!!!! FOUND\n")
-				PrintGrid(g)
-			}
-			return
-		}
-	}
+	return false
 }
 
 func tryFill(g *grid, pos XY, ch0 byte) []XY {

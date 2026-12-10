@@ -1,7 +1,6 @@
 package main
 
 import (
-	"slices"
 	"strconv"
 	"strings"
 
@@ -82,29 +81,26 @@ func solveMaze(p *Problem) (int, int) {
 	}
 
 	robots := []XY(nil)
-	shelters := []XY(nil)
-
 	for xy, c := range g.All() {
 		switch c.ch {
 		case '@':
 			robots = append(robots, xy)
-		case 'S':
-			shelters = append(shelters, xy)
 		}
 	}
 
 	computeCosts(g)
 	p1 := search1(g, robots)
-	p2 := search2(g, robots, shelters)
+	p2 := search2(g, robots)
 	return p1, p2
 }
 
-func search1(g *grid, robots []XY) int {
-	s := 0
-	for _, r := range robots {
-		s += g.At(r).d
+func computeCosts(g *grid) {
+	for xy, c := range g.All() {
+		if c.ch == '#' {
+			continue
+		}
+		c.d = shortedDist(g, xy)
 	}
-	return s
 }
 
 func shortedDist(g *grid, r XY) int {
@@ -137,16 +133,15 @@ func shortedDist(g *grid, r XY) int {
 	panic("no path found")
 }
 
-func computeCosts(g *grid) {
-	for xy, c := range g.All() {
-		if c.ch == '#' {
-			continue
-		}
-		c.d = shortedDist(g, xy)
+func search1(g *grid, robots []XY) int {
+	s := 0
+	for _, r := range robots {
+		s += g.At(r).d
 	}
+	return s
 }
 
-func search2(g *grid, robots, shelters []XY) int {
+func search2(g *grid, robots []XY) int {
 	type state struct {
 		r []XY
 		l int
@@ -178,7 +173,14 @@ func search2(g *grid, robots, shelters []XY) int {
 	q.Push(start)
 	for q.Len() > 0 {
 		st := q.Pop()
-		if slices.Equal(st.r, shelters) {
+		done := true
+		for _, r := range st.r {
+			if g.At(r).d > 0 {
+				done = false
+				break
+			}
+		}
+		if done {
 			return st.l
 		}
 

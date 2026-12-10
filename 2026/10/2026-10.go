@@ -99,11 +99,11 @@ func computeCosts(g *grid) {
 		if c.ch == '#' {
 			continue
 		}
-		c.d = shortedDist(g, xy)
+		c.d = shortestDist(g, xy)
 	}
 }
 
-func shortedDist(g *grid, r XY) int {
+func shortestDist(g *grid, r XY) int {
 	type state struct {
 		c XY
 		l int

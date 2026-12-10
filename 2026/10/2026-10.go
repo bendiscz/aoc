@@ -96,41 +96,32 @@ func solveMaze(p *Problem) (int, int) {
 
 func computeCosts(g *grid) {
 	for xy, c := range g.All() {
-		if c.ch == '#' {
-			continue
+		if c.ch == 'S' {
+			fill(g, xy)
 		}
-		c.d = shortestDist(g, xy)
 	}
 }
 
-func shortestDist(g *grid, r XY) int {
+func fill(g *grid, start XY) {
 	type state struct {
 		c XY
-		l int
+		d int
 	}
 
 	q := Queue[state]{}
-	q.Push(state{r, 0})
-	visited := map[XY]bool{}
+	q.Push(state{start, 0})
 	for q.Len() > 0 {
 		st := q.Pop()
-		if g.At(st.c).ch == 'S' {
-			return st.l
-		}
-
-		if visited[st.c] {
-			continue
-		}
-		visited[st.c] = true
-
+		g.At(st.c).d = st.d
 		for _, d := range HVDirs {
 			c := st.c.Add(d)
-			if g.At(c).ch != '#' {
-				q.Push(state{c, st.l + 1})
+			n := g.At(c)
+			if c == start || n.ch == '#' || n.d > 0 {
+				continue
 			}
+			q.Push(state{c, st.d + 1})
 		}
 	}
-	panic("no path found")
 }
 
 func search1(g *grid, robots []XY) int {

@@ -1,9 +1,6 @@
 package main
 
 import (
-	"strconv"
-	"strings"
-
 	. "github.com/bendiscz/aoc/aoc"
 )
 
@@ -132,23 +129,28 @@ func search1(g *grid, robots []XY) int {
 	return s
 }
 
+type state struct {
+	r []XY
+	l int
+}
+
+type key struct {
+	b [3]uint64
+}
+
+func (s state) key() key {
+	if len(s.r) > 12 {
+		panic("unsupported key size")
+	}
+	k := key{}
+	for i, r := range s.r {
+		j, l := i>>2, (i%4)<<4
+		k.b[j] = k.b[j] | uint64(r.X)<<(l+8) | uint64(r.Y)<<l
+	}
+	return k
+}
+
 func search2(g *grid, robots []XY) int {
-	type state struct {
-		r []XY
-		l int
-	}
-
-	key := func(st state) string {
-		var sb strings.Builder
-		for _, r := range st.r {
-			sb.WriteString(strconv.Itoa(r.X))
-			sb.WriteByte('|')
-			sb.WriteString(strconv.Itoa(r.Y))
-			sb.WriteByte('|')
-		}
-		return sb.String()
-	}
-
 	est := func(st state) int {
 		d := 0
 		for _, r := range st.r {
@@ -158,7 +160,7 @@ func search2(g *grid, robots []XY) int {
 	}
 
 	q := NewHeap[state](func(s1 state, s2 state) bool { return est(s1) < est(s2) })
-	visited := map[string]bool{}
+	visited := map[key]bool{}
 
 	start := state{robots, 0}
 	q.Push(start)
@@ -175,7 +177,7 @@ func search2(g *grid, robots []XY) int {
 			return st.l
 		}
 
-		k := key(st)
+		k := st.key()
 		if visited[k] {
 			continue
 		}

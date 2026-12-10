@@ -1,6 +1,6 @@
 package aoc
 
-const queueChunk = 1024
+const queueChunk = 1024 * 1024
 
 type Queue[T any] struct {
 	h, t   int

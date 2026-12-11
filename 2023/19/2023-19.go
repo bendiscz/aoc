@@ -175,7 +175,7 @@ func (it itemSet) sum() int {
 	for _, is := range it.params {
 		count := 0
 		for _, in := range is {
-			count += in.X2 - in.X1
+			count += in.Len()
 		}
 		sum *= count
 	}

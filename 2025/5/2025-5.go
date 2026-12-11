@@ -55,13 +55,13 @@ func solve(p *Problem) {
 
 	set := IntervalSet[int](nil)
 	for _, i := range ints {
-		set = append(set, Interval[int]{X1: i[0], X2: i[1] + 1})
+		set = append(set, NewInterval(i[0], i[1]))
 	}
 
 	set = MergeIntervals[int](set...)
 
 	for _, i := range set {
-		s2 += i.X2 - i.X1
+		s2 += i.Len()
 	}
 
 	p.PartOne(s1)

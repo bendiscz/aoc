@@ -132,7 +132,7 @@ func solve(p *Problem) {
 	}
 	p.PartOne(sum1)
 
-	it := itemset{params: [4]IntervalSet[int]{
+	it := itemSet{params: [4]IntervalSet[int]{
 		cool:    NewIntervalSet(1, 4000),
 		musical: NewIntervalSet(1, 4000),
 		aero:    NewIntervalSet(1, 4000),
@@ -163,11 +163,14 @@ loop:
 	return id == "A"
 }
 
-type itemset struct {
-	params [4]IntervalSet[int]
+type interval = Interval[int]
+type intervalSet = IntervalSet[int]
+
+type itemSet struct {
+	params [4]intervalSet
 }
 
-func (it itemset) sum() int {
+func (it itemSet) sum() int {
 	sum := 1
 	for _, is := range it.params {
 		count := 0
@@ -179,14 +182,14 @@ func (it itemset) sum() int {
 	return sum
 }
 
-func (it itemset) apply(c condition) (itemset, itemset) {
-	var i1, i2 Interval[int]
+func (it itemSet) apply(c condition) (itemSet, itemSet) {
+	var i1, i2 interval
 	if c.op == lt {
-		i1 = Interval[int]{math.MinInt, c.value}
-		i2 = Interval[int]{c.value, math.MaxInt}
+		i1 = interval{math.MinInt, c.value}
+		i2 = interval{c.value, math.MaxInt}
 	} else {
-		i1 = Interval[int]{c.value + 1, math.MaxInt}
-		i2 = Interval[int]{math.MinInt, c.value + 1}
+		i1 = interval{c.value + 1, math.MaxInt}
+		i2 = interval{math.MinInt, c.value + 1}
 	}
 
 	it1, it2 := it, it
@@ -195,27 +198,27 @@ func (it itemset) apply(c condition) (itemset, itemset) {
 	return it1, it2
 }
 
-func intersect(is IntervalSet[int], it Interval[int]) IntervalSet[int] {
-	r := IntervalSet[int](nil)
+func intersect(is intervalSet, it interval) intervalSet {
+	r := intervalSet(nil)
 	for _, i := range is {
 		x1 := max(i.X1, it.X1)
 		x2 := min(i.X2, it.X2)
 		if x1 < x2 {
-			r = append(r, Interval[int]{x1, x2})
+			r = append(r, interval{x1, x2})
 		}
 	}
 	return r
 }
 
-func part2(it itemset, id string, rules map[string]*rule) []itemset {
+func part2(it itemSet, id string, rules map[string]*rule) []itemSet {
 	if id == "A" {
-		return []itemset{it}
+		return []itemSet{it}
 	}
 	if id == "R" {
 		return nil
 	}
 
-	r, accepted := rules[id], []itemset(nil)
+	r, accepted := rules[id], []itemSet(nil)
 	for _, c := range r.conditions {
 		it1, it2 := it.apply(c)
 		accepted = append(accepted, part2(it1, c.target, rules)...)

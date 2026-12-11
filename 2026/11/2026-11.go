@@ -44,12 +44,13 @@ func solve(p *Problem) {
 func solve1(prog [][]string, acc int) int {
 	for _, f := range prog {
 		if len(f) > 5 {
+			x := ParseInt(f[8])
 			if f[7] == "<" {
-				if acc >= ParseInt(f[8]) {
+				if acc >= x {
 					continue
 				}
 			} else {
-				if acc <= ParseInt(f[8]) {
+				if acc <= x {
 					continue
 				}
 			}

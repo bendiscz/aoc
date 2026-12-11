@@ -37,11 +37,12 @@ func solve(p *Problem) {
 		prog = append(prog, SplitFields(p.Line()))
 	}
 
-	p.PartOne(solve1(prog, 2026))
+	p.PartOne(solve1(prog))
 	p.PartTwo(solve2(prog))
 }
 
-func solve1(prog [][]string, acc int) int {
+func solve1(prog [][]string) int {
+	acc := 2026
 	for _, f := range prog {
 		if len(f) > 5 {
 			x := ParseInt(f[8])

@@ -69,16 +69,16 @@ func solve1(prog [][]string) int {
 type span = Interval[int]
 
 func solve2(prog [][]string) int {
-	spans := []span{{2026, 2027}}
+	spans := NewIntervalSet(2026, 2026)
 	for _, f := range slices.Backward(prog) {
 		next := []span(nil)
 		for _, s := range spans {
 			if len(f) > 5 {
 				x, s2 := ParseInt(f[8]), span{}
 				if f[7] == "<" {
-					s2 = span{max(x, s.X1), max(x, s.X2)}
+					s2 = s.GE(x)
 				} else {
-					s2 = span{min(x+1, s.X1), min(x+1, s.X2)}
+					s2 = s.LE(x)
 				}
 				if s2.NonEmpty() {
 					next = append(next, s2)
@@ -86,19 +86,17 @@ func solve2(prog [][]string) int {
 			}
 
 			if f[3] == "+" {
-				x := ParseInt(f[4])
-				s = span{s.X1 - x, s.X2 - x}
+				s = s.Add(-ParseInt(f[4]))
 			} else {
-				x := ParseInt(f[2])
-				s = span{x - s.X2 + 1, x - s.X1 + 1}
+				s = s.Mul(-1).Add(ParseInt(f[2]))
 			}
 
 			if len(f) > 5 {
 				x, s2 := ParseInt(f[8]), span{}
 				if f[7] == ">" {
-					s2 = span{max(x+1, s.X1), max(x+1, s.X2)}
+					s2 = s.GE(x + 1)
 				} else {
-					s2 = span{min(x, s.X1), min(x, s.X2)}
+					s2 = s.LE(x - 1)
 				}
 				if s2.NonEmpty() {
 					next = append(next, s2)
@@ -113,7 +111,7 @@ func solve2(prog [][]string) int {
 
 	count := 0
 	for _, s := range spans {
-		count += s.X2 - s.X1
+		count += s.Len()
 	}
 	return count
 }

@@ -133,10 +133,10 @@ func solve(p *Problem) {
 	p.PartOne(sum1)
 
 	it := itemset{params: [4]IntervalSet[int]{
-		cool:    NewIntervalSet(1, 4001),
-		musical: NewIntervalSet(1, 4001),
-		aero:    NewIntervalSet(1, 4001),
-		shiny:   NewIntervalSet(1, 4001),
+		cool:    NewIntervalSet(1, 4000),
+		musical: NewIntervalSet(1, 4000),
+		aero:    NewIntervalSet(1, 4000),
+		shiny:   NewIntervalSet(1, 4000),
 	}}
 	r := part2(it, "in", rules)
 

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"math"
 	"slices"
 
 	. "github.com/bendiscz/aoc/aoc"
@@ -37,12 +38,11 @@ func solve(p *Problem) {
 		prog = append(prog, SplitFields(p.Line()))
 	}
 
-	p.PartOne(solve1(prog))
-	p.PartTwo(solve2(prog))
+	p.PartOne(solve1(prog, 2026))
+	p.PartTwo(solve2(prog, 2026))
 }
 
-func solve1(prog [][]string) int {
-	acc := 2026
+func solve1(prog [][]string, acc int) int {
 	for _, f := range prog {
 		if len(f) > 5 {
 			x := ParseInt(f[8])
@@ -66,22 +66,20 @@ func solve1(prog [][]string) int {
 	return acc
 }
 
-type span = Interval[int]
-
-func solve2(prog [][]string) int {
-	spans := NewIntervalSet(2026, 2026)
+func solve2(prog [][]string, acc int) int {
+	spans := []Range{NewRange(acc, acc)}
 	for _, f := range slices.Backward(prog) {
-		next := []span(nil)
+		next := []Range(nil)
 		for _, s := range spans {
 			if len(f) > 5 {
-				x, s2 := ParseInt(f[8]), span{}
+				x, c := ParseInt(f[8]), Range{}
 				if f[7] == "<" {
-					s2 = s.GE(x)
+					c = NewRange(x, math.MaxInt)
 				} else {
-					s2 = s.LE(x)
+					c = NewRange(math.MinInt, x)
 				}
-				if s2.NonEmpty() {
-					next = append(next, s2)
+				if i, ok := c.Intersect(s); ok {
+					next = append(next, i)
 				}
 			}
 
@@ -92,21 +90,24 @@ func solve2(prog [][]string) int {
 			}
 
 			if len(f) > 5 {
-				x, s2 := ParseInt(f[8]), span{}
-				if f[7] == ">" {
-					s2 = s.GE(x + 1)
+				x, c := ParseInt(f[8]), Range{}
+				if f[7] == "<" {
+					c = NewRange(math.MinInt, x-1)
 				} else {
-					s2 = s.LE(x - 1)
+					c = NewRange(x+1, math.MaxInt)
 				}
-				if s2.NonEmpty() {
-					next = append(next, s2)
+				if i, ok := c.Intersect(s); ok {
+					next = append(next, i)
 				}
 			} else {
 				next = append(next, s)
 			}
 		}
 
-		spans = MergeIntervals(next...)
+		spans = next
+		if len(f) > 5 {
+			spans = MergeRanges(spans...)
+		}
 	}
 
 	count := 0

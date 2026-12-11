@@ -21,17 +21,17 @@ func main() {
 }
 
 func solve(p *Problem) {
-	blacklist := IntervalSet[int](nil)
+	blacklist := []Range(nil)
 	for p.NextLine() {
 		var x1, x2 int
 		p.Scanf("%d-%d", &x1, &x2)
-		blacklist = append(blacklist, NewInterval(x1, x2))
+		blacklist = append(blacklist, NewRange(x1, x2))
 	}
 
-	blacklist = MergeIntervals[int](blacklist...)
+	blacklist = MergeRanges(blacklist...)
 	r1 := 0
-	if blacklist[0].X1 == 0 {
-		r1 = blacklist[0].X2
+	if blacklist[0].Min() == 0 {
+		r1 = blacklist[0].Max() + 1
 	}
 	p.PartOne(r1)
 

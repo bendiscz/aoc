@@ -132,11 +132,11 @@ func solve(p *Problem) {
 	}
 	p.PartOne(sum1)
 
-	it := itemSet{params: [4]IntervalSet[int]{
-		cool:    NewIntervalSet(1, 4000),
-		musical: NewIntervalSet(1, 4000),
-		aero:    NewIntervalSet(1, 4000),
-		shiny:   NewIntervalSet(1, 4000),
+	it := itemSet{params: [4][]Range{
+		cool:    {NewRange(1, 4000)},
+		musical: {NewRange(1, 4000)},
+		aero:    {NewRange(1, 4000)},
+		shiny:   {NewRange(1, 4000)},
 	}}
 	r := part2(it, "in", rules)
 
@@ -163,11 +163,8 @@ loop:
 	return id == "A"
 }
 
-type interval = Interval[int]
-type intervalSet = IntervalSet[int]
-
 type itemSet struct {
-	params [4]intervalSet
+	params [4][]Range
 }
 
 func (it itemSet) sum() int {
@@ -183,13 +180,13 @@ func (it itemSet) sum() int {
 }
 
 func (it itemSet) apply(c condition) (itemSet, itemSet) {
-	var i1, i2 interval
+	var i1, i2 Range
 	if c.op == lt {
-		i1 = interval{math.MinInt, c.value}
-		i2 = interval{c.value, math.MaxInt}
+		i1 = NewRange(math.MinInt, c.value-1)
+		i2 = NewRange(c.value, math.MaxInt)
 	} else {
-		i1 = interval{c.value + 1, math.MaxInt}
-		i2 = interval{math.MinInt, c.value + 1}
+		i1 = NewRange(c.value+1, math.MaxInt)
+		i2 = NewRange(math.MinInt, c.value)
 	}
 
 	it1, it2 := it, it
@@ -198,13 +195,11 @@ func (it itemSet) apply(c condition) (itemSet, itemSet) {
 	return it1, it2
 }
 
-func intersect(is intervalSet, it interval) intervalSet {
-	r := intervalSet(nil)
+func intersect(is []Range, it Range) []Range {
+	r := []Range(nil)
 	for _, i := range is {
-		x1 := max(i.X1, it.X1)
-		x2 := min(i.X2, it.X2)
-		if x1 < x2 {
-			r = append(r, interval{x1, x2})
+		if x, ok := i.Intersect(it); ok {
+			r = append(r, x)
 		}
 	}
 	return r

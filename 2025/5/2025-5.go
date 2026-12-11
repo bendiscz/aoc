@@ -53,12 +53,12 @@ func solve(p *Problem) {
 		}
 	}
 
-	set := IntervalSet[int](nil)
+	set := []Range(nil)
 	for _, i := range ints {
-		set = append(set, NewInterval(i[0], i[1]))
+		set = append(set, NewRange(i[0], i[1]))
 	}
 
-	set = MergeIntervals[int](set...)
+	set = MergeRanges(set...)
 
 	for _, i := range set {
 		s2 += i.Len()

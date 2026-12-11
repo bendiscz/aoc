@@ -25,7 +25,7 @@ func solve(p *Problem) {
 	for p.NextLine() {
 		var x1, x2 int
 		p.Scanf("%d-%d", &x1, &x2)
-		blacklist = append(blacklist, Interval[int]{x1, x2 + 1})
+		blacklist = append(blacklist, NewInterval(x1, x2))
 	}
 
 	blacklist = MergeIntervals[int](blacklist...)
@@ -37,7 +37,7 @@ func solve(p *Problem) {
 
 	count := 1 << 32
 	for _, i := range blacklist {
-		count -= i.X2 - i.X1
+		count -= i.Len()
 	}
 	p.PartTwo(count)
 }

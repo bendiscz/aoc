@@ -2,10 +2,11 @@ package main
 
 import (
 	"fmt"
-	. "github.com/bendiscz/aoc/aoc"
 	"math"
 	"math/bits"
 	"slices"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -212,7 +213,7 @@ func solvePartTwo(p *Problem, g grid) {
 		allKeys: 0,
 		limits:  map[snapshot2]int{},
 	}
-	for i := 0; i < 4; i++ {
+	for i := range 4 {
 		t.allKeys |= ns[i].keys
 	}
 	s0, s1, s2, s3 := ns[0].start(), ns[1].start(), ns[2].start(), ns[3].start()
@@ -329,7 +330,7 @@ func (t *traveler2) step(p path2, s step) path2 {
 		len:   p.len + s.len,
 		keys:  p.keys | keybit(s.v.key),
 	}
-	for i := 0; i < 4; i++ {
+	for i := range 4 {
 		if s.v.net == t.nets[i] {
 			n.v[i] = s.v
 		}
@@ -351,7 +352,7 @@ func (t *traveler2) findPath(p path2) {
 	}
 	t.limits[k] = p.len
 
-	for i := 0; i < 4; i++ {
+	for i := range 4 {
 		steps := findNextSteps(p.v[i], p.keys)
 		for _, s := range steps {
 			t.findPath(t.step(p, s))

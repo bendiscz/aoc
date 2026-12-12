@@ -30,16 +30,16 @@ func solve(p *Problem) {
 	p.PartTwo(distance(string(l2)))
 }
 
-const P = "roygbv"
+const w = "roygbv"
 
 func distance(l string) int {
 	d, k := 0, 0
 	for i := range len(l) {
 		ch := l[i]
 		for {
-			k = (k + 1) % len(P)
+			k = (k + 1) % len(w)
 			d++
-			if P[k] == ch {
+			if w[k] == ch {
 				break
 			}
 		}
@@ -51,5 +51,5 @@ func order(ch byte) int {
 	if ch == 'r' {
 		return 0
 	}
-	return 6 - strings.IndexByte(P, ch)
+	return 6 - strings.IndexByte(w, ch)
 }

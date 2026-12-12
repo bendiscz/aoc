@@ -1,30 +1,42 @@
 package aoc
 
-const queueChunk = 256 * 1024
+const (
+	initQueueChunk = 1024
+	maxQueueChunk  = 1024 * 1024
+)
 
 type Queue[T any] struct {
 	h, t   int
-	chunks [][queueChunk]T
+	l, cs  int
+	chunks [][]T
 }
 
 func (q *Queue[T]) Len() int {
 	if len(q.chunks) == 0 {
 		return 0
 	}
-	return queueChunk*(len(q.chunks)-1) - q.h + q.t
+	return q.l - q.h + q.t
 }
 
 func (q *Queue[T]) Push(v T) {
 	if q.chunks == nil {
-		q.chunks = make([][queueChunk]T, 1)
+		q.cs = initQueueChunk
+		q.chunks = make([][]T, 1)
+		q.chunks[0] = make([]T, q.cs)
 	}
 
-	if q.t == queueChunk {
-		q.chunks = append(q.chunks, [queueChunk]T{})
+	chunk := q.chunks[len(q.chunks)-1]
+	if q.t == len(chunk) {
+		q.l += len(chunk)
+		if len(q.chunks) >= 2 && q.cs < maxQueueChunk {
+			q.cs *= 2
+		}
+		chunk = make([]T, q.cs)
+		q.chunks = append(q.chunks, chunk)
 		q.t = 0
 	}
 
-	q.chunks[len(q.chunks)-1][q.t] = v
+	chunk[q.t] = v
 	q.t++
 }
 
@@ -35,11 +47,12 @@ func (q *Queue[T]) Pop() T {
 
 	v := q.chunks[0][q.h]
 	q.h++
-	if q.h == queueChunk {
+	if q.h == len(q.chunks[0]) {
 		if len(q.chunks) == 1 {
 			q.h, q.t = 0, 0
 		} else {
-			chunks := make([][queueChunk]T, len(q.chunks)-1)
+			q.l -= len(q.chunks[0])
+			chunks := make([][]T, len(q.chunks)-1)
 			copy(chunks, q.chunks[1:])
 			q.chunks = chunks
 			q.h = 0

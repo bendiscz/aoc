@@ -237,15 +237,11 @@ func parseSchema(p *Problem) *schema {
 
 		r := room{newGrid(n), newGrid(n)}
 		for range n {
-			ParseVectorFunc(r.rec.AppendRow(), p.ReadLine(), func(b byte) cell {
-				return cell{ch: b}
-			})
+			ParseVectorFunc(r.rec.AppendRow(), p.ReadLine(), func(b byte) cell { return cell{b} })
 		}
 		p.SkipLines(1)
 		for range n {
-			ParseVectorFunc(r.mun.AppendRow(), p.ReadLine(), func(b byte) cell {
-				return cell{ch: b}
-			})
+			ParseVectorFunc(r.mun.AppendRow(), p.ReadLine(), func(b byte) cell { return cell{b} })
 		}
 		p.SkipLines(2)
 

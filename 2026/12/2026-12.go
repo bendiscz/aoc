@@ -214,14 +214,14 @@ func solve(p *Problem) {
 	for id, r := range s.rooms {
 		d1[id] = mundaneCross(r.mun, s.mid)
 	}
-	for range 9 {
+	for range 8 {
 		d2 := map[byte]cross{}
 		for id, r := range s.rooms {
 			d2[id] = recursiveCross(r.rec, s.mid, d1)
 		}
 		d1 = d2
 	}
-	p.PartOne(d1['T'].cost[0][2] - 1)
+	p.PartOne(recursiveCross(s.rooms['T'].rec, s.mid, d1).cost[0][2] - 1)
 }
 
 func parseSchema(p *Problem) *schema {

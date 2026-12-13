@@ -38,15 +38,17 @@ func solve(p *Problem) {
 	pos = 0
 	buf1, length := 0, 1
 	for length <= n2 {
-		skip := (length - pos) / step
+		skip := (length - pos - 1) / step
+		pos += skip * (step + 1)
 		length += skip
-		pos = (pos + max(skip*step, 1)) % length
-		pos++
-		if pos == 1 {
-			buf1 = length
-		}
-		length++
 
+		if length < n2 {
+			pos = (pos+step)%length + 1
+			if pos == 1 {
+				buf1 = length
+			}
+			length += 1
+		}
 	}
 	p.PartTwo(buf1)
 }

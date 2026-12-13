@@ -1,10 +1,10 @@
 package main
 
 import (
-	"fmt"
-	. "github.com/bendiscz/aoc/aoc"
 	"math"
 	"strings"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -298,8 +298,7 @@ func solve(p *Problem) {
 	findMonsters(g.Trans().RotateR().RotateR())
 	findMonsters(g.Trans().RotateR().RotateR().RotateR())
 
-	PrintGrid[cell](g)
-	fmt.Println()
+	//PrintGrid[cell](g)
 
 	for _, c := range g.All() {
 		if c.b && !c.m {

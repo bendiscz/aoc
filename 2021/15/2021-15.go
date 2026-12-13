@@ -27,7 +27,6 @@ func main() {
 	Run(year, day, example, solve)
 }
 
-// TODO matrix???
 type grid struct {
 	d int
 	w [][]int
@@ -91,7 +90,7 @@ func solve(p *Problem) {
 
 	path1 := ShortestPath(point{XY{0, 0}, g}, point{XY{g.d - 1, g.d - 1}, g})
 	p.PartOne(path1.Cost)
-	p.Printf("path: %+v", path1.Steps)
+	//p.Printf("path: %+v", path1.Steps)
 
 	eg := newGrid(g.d * 5)
 	for x0 := 0; x0 < 5; x0++ {

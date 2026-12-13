@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"math"
 
 	. "github.com/bendiscz/aoc/aoc"
@@ -66,7 +65,6 @@ type result struct {
 func (r *result) checkFinished(s state) bool {
 	switch {
 	case s.boss.hp <= 0:
-		fmt.Printf("!\n")
 		r.best = min(r.best, s.player.spent)
 		return true
 

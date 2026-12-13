@@ -1,6 +1,7 @@
 package main
 
 import (
+	"slices"
 	"sort"
 
 	. "github.com/bendiscz/aoc/aoc"
@@ -66,9 +67,7 @@ func solve(p *Problem) {
 		}
 	}
 
-	for i := len(builds) - 1; i >= 0; i-- {
-		b := builds[i]
-		p.Printf("cost: %d, dmg: %d, ar: %d", b.cost, b.dmg, b.ar)
+	for _, b := range slices.Backward(builds) {
 		if !playerWins(b, boss) {
 			p.PartTwo(b.cost)
 			break

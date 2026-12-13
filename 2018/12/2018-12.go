@@ -49,7 +49,7 @@ func (p pots) String() string {
 
 func (p pots) env(i int) string {
 	b := [5]byte{'.', '.', '.', '.', '.'}
-	for j := 0; j < 5; j++ {
+	for j := range 5 {
 		k := i - 2 + j
 		if k >= 0 && k < len(p.b) {
 			b[j] = p.b[k]
@@ -93,7 +93,6 @@ func solve(p *Problem) {
 		rules[p.Line()[:5]] = p.Line()[9]
 	}
 
-	p.Printf("%s", ps)
 	var i, d int
 	for i = 0; i < 20; i++ {
 		ps = ps.live(rules)

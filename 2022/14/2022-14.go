@@ -111,7 +111,7 @@ func solve(p *Problem) {
 	}
 
 	count, _ := fill(m, orig)
-	PrintGrid[cell](m)
+	//PrintGrid[cell](m)
 	p.PartOne(count)
 
 	for x := 0; x < m.Dim.X; x++ {

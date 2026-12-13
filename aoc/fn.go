@@ -82,10 +82,22 @@ func SplitFieldsDelim(s, delim string) []string {
 }
 
 func ParseInts(s string) []int {
-	f := strings.FieldsFunc(s, func(r rune) bool { return r != '-' && !unicode.IsDigit(r) })
-	n := make([]int, len(f))
-	for i, x := range f {
-		n[i] = ParseInt(x)
+	i, n := 0, []int(nil)
+	for i < len(s) {
+		if s[i] != '-' && (s[i] < '0' || s[i] > '9') {
+			i++
+			continue
+		}
+		j := i + 1
+		for j < len(s) && s[j] >= '0' && s[j] <= '9' {
+			j++
+		}
+		if s[i] == '-' && j == i+1 {
+			i = j
+			continue
+		}
+		n = append(n, ParseInt(s[i:j]))
+		i = j + 1
 	}
 	return n
 }

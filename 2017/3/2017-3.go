@@ -60,11 +60,11 @@ func part2(x int) int {
 	n := map[XY]int{}
 	dirs, d, l, s := [...]XY{PosX, PosY, NegX, NegY}, 0, 2, 1
 	edges := [...]XY{{1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}}
-	xy := XY{0, 0}
+	xy := XY0
 
 	for i := 0; ; i++ {
 		sum := 0
-		if xy == (XY{0, 0}) {
+		if xy == XY0 {
 			sum = 1
 		}
 		for _, edge := range edges {

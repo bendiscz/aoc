@@ -30,12 +30,12 @@ func solve(p *Problem) {
 	g := grid(nil)
 	for p.NextLine() {
 		if g == nil {
-			g = NewMatrix[byte](XY{len(p.Line()), 0})
+			g = NewMatrix[byte](P(len(p.Line()), 0))
 		}
 		CopyVector(g.AppendRow(), p.Line())
 	}
 
-	xy, dir := XY{}, PosY
+	xy, dir := XY0, PosY
 	for *g.At(xy) != '|' {
 		xy.X++
 	}

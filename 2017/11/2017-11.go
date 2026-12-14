@@ -23,7 +23,7 @@ func main() {
 
 func solve(p *Problem) {
 	for p.NextLine() {
-		xy, f := XY{}, 0
+		xy, f := XY0, 0
 		for _, dir := range SplitFields(p.Line()) {
 			xy = move(xy, dir)
 			if d := dist(xy); d > f {
@@ -75,7 +75,6 @@ func dist(xy XY) int {
 	d := Abs(xy.X)
 	if xy.Y >= 0 {
 		return d + max(xy.Y-d/2, 0)
-	} else {
-		return d + max(-xy.Y-(d+1)/2, 0)
 	}
+	return d + max(-xy.Y-(d+1)/2, 0)
 }

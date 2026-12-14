@@ -34,7 +34,7 @@ func solve(p *Problem) {
 		r1, r2 := "", 0
 
 		q := Queue[state]{}
-		q.Push(state{"", P0})
+		q.Push(state{"", XY0})
 		for q.Len() > 0 {
 			s := q.Pop()
 			if !Square(4).HasInside(s.pos) {

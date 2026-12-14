@@ -30,7 +30,7 @@ func dist(c XY) int {
 }
 
 func solvePath(p *Problem, s string) {
-	dir, c, t, visited, found := 0, P0, P0, map[XY]bool{}, false
+	dir, c, t, visited, found := 0, XY0, XY0, map[XY]bool{}, false
 	visited[c] = true
 
 	for op := range strings.FieldsSeq(p.Line()) {

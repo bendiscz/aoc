@@ -24,7 +24,7 @@ func main() {
 }
 
 func solve(p *Problem) {
-	d := P0
+	d := XY0
 	d.X = len(p.PeekLine())
 	g0 := map[XY]bool{}
 	for p.NextLine() {

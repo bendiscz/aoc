@@ -27,7 +27,7 @@ func main() {
 
 func solve(p *Problem) {
 	ops := [16]Set[string]{}
-	for i := 0; i < len(ops); i++ {
+	for i := range len(ops) {
 		ops[i] = Set[string]{}
 		for inst := range asm.FnByName {
 			ops[i][inst] = SET

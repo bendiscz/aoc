@@ -106,7 +106,7 @@ func solve(p *Problem) {
 
 func maxMinute(g *guard) (int, int) {
 	m, n := 0, 0
-	for i := 0; i < 60; i++ {
+	for i := range 60 {
 		if g.minutes[i] > n {
 			n = g.minutes[i]
 			m = i

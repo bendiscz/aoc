@@ -2,11 +2,12 @@ package main
 
 import (
 	"cmp"
-	. "github.com/bendiscz/aoc/aoc"
 	"regexp"
 	"slices"
 	"sort"
 	"strings"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (

@@ -34,9 +34,8 @@ func gt(a, b int) int {
 func eq(a, b int) int {
 	if a == b {
 		return 1
-	} else {
-		return 0
 	}
+	return 0
 }
 
 type Inst struct {

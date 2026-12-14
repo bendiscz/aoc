@@ -45,7 +45,7 @@ func solve(p *Problem) {
 			}
 		}
 
-		level0, xy0 := math.MinInt, XY{}
+		level0, xy0 := math.MinInt, XY0
 		cg := condense(g, 3)
 		cg.Dim.ForEach(func(xy XY) {
 			level := cg.At(xy).level
@@ -56,7 +56,7 @@ func solve(p *Problem) {
 		})
 		p.PartOne(fmt.Sprintf("%d,%d", xy0.X+1, xy0.Y+1))
 
-		level0, xy0, d0 := math.MinInt, XY{}, 0
+		level0, xy0, d0 := math.MinInt, XY0, 0
 		for d := 1; d <= g.Dim.X; d++ {
 			cg = condense(g, d)
 			cg.Dim.ForEach(func(xy XY) {
@@ -78,10 +78,10 @@ func condense(g grid, d int) grid {
 }
 
 func condenseX(g Grid[cell], d int) grid {
-	cg := grid{NewMatrix[cell](g.Size().Sub(XY{d - 1, 0}))}
+	cg := grid{NewMatrix[cell](g.Size().Sub(P(d-1, 0)))}
 	for y := 0; y < cg.Dim.Y; y++ {
 		level := 0
-		for x := 0; x < d; x++ {
+		for x := range d {
 			level += g.AtXY(x, y).level
 		}
 

@@ -31,12 +31,12 @@ func solve(p *Problem) {
 func part1(n []int) (sum, end int) {
 	nc, nm := n[0], n[1]
 	p := 2
-	for i := 0; i < nc; i++ {
+	for range nc {
 		s, e := part1(n[p:])
 		sum += s
 		p += e
 	}
-	for i := 0; i < nm; i++ {
+	for i := range nm {
 		sum += n[p+i]
 	}
 	return sum, p + nm
@@ -45,17 +45,17 @@ func part1(n []int) (sum, end int) {
 func part2(n []int) (sum, end int) {
 	nc, nm := n[0], n[1]
 	p, c := 2, make([]int, nc)
-	for i := 0; i < nc; i++ {
+	for i := range nc {
 		s, e := part2(n[p:])
 		c[i] = s
 		p += e
 	}
 	if nc == 0 {
-		for i := 0; i < nm; i++ {
+		for i := range nm {
 			sum += n[p+i]
 		}
 	} else {
-		for i := 0; i < nm; i++ {
+		for i := range nm {
 			if j := n[p+i] - 1; j >= 0 && j < nc {
 				sum += c[j]
 			}

@@ -66,8 +66,8 @@ func solve(p *Problem) {
 	for p.NextLine() {
 		f := ParseInts(p.Line())
 		points = append(points, point{
-			pos: XY{f[0], f[1]},
-			dir: XY{f[2], f[3]},
+			pos: P(f[0], f[1]),
+			dir: P(f[2], f[3]),
 		})
 	}
 
@@ -76,13 +76,13 @@ func solve(p *Problem) {
 	dy0 := math.MaxInt
 	np := make([]point, len(points))
 	for {
-		pMin := XY{math.MaxInt, math.MaxInt}
-		pMax := XY{math.MinInt, math.MinInt}
+		pMin := P(math.MaxInt, math.MaxInt)
+		pMax := P(math.MinInt, math.MinInt)
 		for i, pt := range points {
 			pt = pt.move()
 			np[i] = pt
-			pMin = XY{min(pMin.X, pt.pos.X), min(pMin.Y, pt.pos.Y)}
-			pMax = XY{max(pMax.X, pt.pos.X), max(pMax.Y, pt.pos.Y)}
+			pMin = P(min(pMin.X, pt.pos.X), min(pMin.Y, pt.pos.Y))
+			pMax = P(max(pMax.X, pt.pos.X), max(pMax.Y, pt.pos.Y))
 		}
 
 		dy := pMax.Y - pMin.Y
@@ -96,7 +96,7 @@ func solve(p *Problem) {
 		steps++
 	}
 
-	g := NewMatrix[bool](pMax0.Sub(pMin0).Add(XY{1, 1}))
+	g := NewMatrix[bool](pMax0.Sub(pMin0).Add(P(1, 1)))
 	for _, pt := range points {
 		*g.At(pt.pos.Sub(pMin0)) = true
 	}

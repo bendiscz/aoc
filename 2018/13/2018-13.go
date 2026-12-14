@@ -3,8 +3,9 @@ package main
 import (
 	"cmp"
 	"fmt"
-	. "github.com/bendiscz/aoc/aoc"
 	"slices"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (

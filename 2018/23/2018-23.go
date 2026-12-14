@@ -1,10 +1,11 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"math"
 	"slices"
 	"sort"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -68,7 +69,7 @@ type octahedron struct {
 }
 
 func (o octahedron) intersects(o2 octahedron) bool {
-	for i := 0; i < 4; i++ {
+	for i := range 4 {
 		if o.d[i] < -o2.d[i+4] || -o.d[i+4] > o2.d[i] {
 			return false
 		}
@@ -129,7 +130,7 @@ func solvePart2(bots []bot) int {
 
 func maximumClique(bots []bot) []bot {
 	p := make([]int, len(bots))
-	for i := 0; i < len(bots); i++ {
+	for i := range bots {
 		p[i] = i
 	}
 	r := bronKerbosch(bots, nil, p, nil, 0)

@@ -1,8 +1,9 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"strings"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -55,12 +56,12 @@ func solve(p *Problem) {
 		f := ParseInts(p.Line())
 		if strings.HasPrefix(p.Line(), "y=") {
 			hs = append(hs, line{a: f[0], b0: f[1], b1: f[2]})
-			minXY = MinXY(minXY, XY{f[1], f[0]})
-			maxXY = MaxXY(maxXY, XY{f[2], f[0]})
+			minXY = MinXY(minXY, P(f[1], f[0]))
+			maxXY = MaxXY(maxXY, P(f[2], f[0]))
 		} else {
 			vs = append(vs, line{a: f[0], b0: f[1], b1: f[2]})
-			minXY = MinXY(minXY, XY{f[0], f[1]})
-			maxXY = MaxXY(maxXY, XY{f[0], f[2]})
+			minXY = MinXY(minXY, P(f[0], f[1]))
+			maxXY = MaxXY(maxXY, P(f[0], f[2]))
 		}
 	}
 	minXY.X--
@@ -141,7 +142,7 @@ func spillDir(g grid, s *Stack[XY], x, y, d int) (int, bool) {
 		if g.AtXY(x, y).ch == '#' {
 			return x, false
 		}
-		below := XY{X: x, Y: y + 1}
+		below := P(x, y+1)
 		if !g.Dim.HasInside(below) || g.At(below).ch == '.' || g.At(below).ch == '|' {
 			s.Push(XY{X: x, Y: y})
 			return x, true

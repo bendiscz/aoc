@@ -34,17 +34,17 @@ type point struct {
 
 func solve(p *Problem) {
 	points := []*point(nil)
-	v0, v1 := XY{math.MaxInt, math.MaxInt}, XY{math.MinInt, math.MinInt}
+	v0, v1 := P(math.MaxInt, math.MaxInt), P(math.MinInt, math.MinInt)
 	for i := 0; p.NextLine(); i++ {
 		f := ParseInts(p.Line())
-		pt := point{XY: XY{f[0], f[1]}, area: 0, ch: byte('A' + i)}
+		pt := point{XY: P(f[0], f[1]), area: 0, ch: byte('A' + i)}
 		points = append(points, &pt)
 
-		v0 = XY{min(v0.X, pt.X), min(v0.Y, pt.Y)}
-		v1 = XY{max(v1.X, pt.X), max(v1.Y, pt.Y)}
+		v0 = P(min(v0.X, pt.X), min(v0.Y, pt.Y))
+		v1 = P(max(v1.X, pt.X), max(v1.Y, pt.Y))
 	}
 
-	v1 = v1.Sub(v0).Add(XY{1, 1})
+	v1 = v1.Sub(v0).Add(P(1, 1))
 
 	limit2 := 10_000
 	if p.Example() {

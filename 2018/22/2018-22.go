@@ -94,7 +94,7 @@ func (r rescuer) Edges() []Edge {
 		}
 	}
 	terrain := r.g.regionType(r.at)
-	for tool := 0; tool < 3; tool++ {
+	for tool := range 3 {
 		if tool != r.tool && canHandle(tool, terrain) {
 			e = append(e, Edge{V: rescuer{r.g, r.at, tool}, W: 7})
 		}

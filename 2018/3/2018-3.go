@@ -34,7 +34,7 @@ func solve(p *Problem) {
 	rectangles := []rect(nil)
 	for p.NextLine() {
 		f := ParseInts(p.Line())
-		rectangles = append(rectangles, rect{f[0], XY{f[1], f[2]}, XY{f[1] + f[3], f[2] + f[4]}})
+		rectangles = append(rectangles, rect{f[0], P(f[1], f[2]), P(f[1]+f[3], f[2]+f[4])})
 		for x := f[1]; x < f[1]+f[3]; x++ {
 			for y := f[2]; y < f[2]+f[4]; y++ {
 				g.AtXY(x, y).v++

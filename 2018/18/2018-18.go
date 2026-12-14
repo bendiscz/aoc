@@ -119,7 +119,7 @@ func solve(p *Problem) {
 	history := []int(nil)
 	snapshots := map[int][]snapshot{}
 
-	for t := 0; t < 100000; t++ {
+	for t := range 100_000 {
 		value := g.resourceValue()
 		history = append(history, value)
 

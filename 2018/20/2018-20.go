@@ -2,8 +2,9 @@ package main
 
 import (
 	"cmp"
-	. "github.com/bendiscz/aoc/aoc"
 	"slices"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -106,7 +107,7 @@ func (g grid) findPaths(limit int) (int, int) {
 		}
 
 		r := g[p]
-		for d := 0; d < 4; d++ {
+		for d := range 4 {
 			if !r.doors[d] {
 				continue
 			}

@@ -1,8 +1,9 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"math"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -18,14 +19,6 @@ const (
 
 func main() {
 	Run(year, day, example, solve)
-}
-
-type cell struct {
-	ch byte
-}
-
-type grid struct {
-	*Matrix[cell]
 }
 
 type bus struct {

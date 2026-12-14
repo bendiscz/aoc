@@ -1,8 +1,9 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"maps"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -95,12 +96,11 @@ func check(rs rules, s, b string) bool {
 	r := rs[b[0]]
 	if r.ch != "" {
 		return r.ch[0] == s[0] && check(rs, s[1:], b[1:])
-	} else {
-		for _, v := range r.v {
-			if check(rs, s, v+b[1:]) {
-				return true
-			}
-		}
-		return false
 	}
+	for _, v := range r.v {
+		if check(rs, s, v+b[1:]) {
+			return true
+		}
+	}
+	return false
 }

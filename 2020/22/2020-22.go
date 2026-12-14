@@ -1,8 +1,9 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"slices"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -104,9 +105,8 @@ func solve(p *Problem) {
 func win(d1, d2 *deck) *deck {
 	if d1.len() > 0 {
 		return d1
-	} else {
-		return d2
 	}
+	return d2
 }
 
 func snap(d1, d2 *deck) snapshot {

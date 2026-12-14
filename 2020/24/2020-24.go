@@ -41,7 +41,7 @@ func solve(p *Problem) {
 	tiles := Set[XY]{}
 	for p.NextLine() {
 		s := p.Line()
-		xy := XY{}
+		xy := XY0
 		for i := 0; i < len(s); i++ {
 			var dir string
 			if s[i] == 'n' || s[i] == 's' {
@@ -60,7 +60,7 @@ func solve(p *Problem) {
 	}
 	p.PartOne(len(tiles))
 
-	for i := 0; i < 100; i++ {
+	for range 100 {
 		tiles = apply(tiles)
 	}
 	p.PartTwo(len(tiles))
@@ -69,17 +69,17 @@ func solve(p *Problem) {
 func move(xy XY, dir string) XY {
 	switch dir {
 	case "e":
-		return xy.Add(XY{2, 0})
+		return xy.Add(P(2, 0))
 	case "se":
-		return xy.Add(XY{1, 1})
+		return xy.Add(P(1, 1))
 	case "ne":
-		return xy.Add(XY{1, -1})
+		return xy.Add(P(1, -1))
 	case "w":
-		return xy.Add(XY{-2, 0})
+		return xy.Add(P(-2, 0))
 	case "sw":
-		return xy.Add(XY{-1, 1})
+		return xy.Add(P(-1, 1))
 	case "nw":
-		return xy.Add(XY{-1, -1})
+		return xy.Add(P(-1, -1))
 	default:
 		panic("undefined direction: " + dir)
 	}
@@ -87,12 +87,12 @@ func move(xy XY, dir string) XY {
 
 func adjacent(xy XY) []XY {
 	return []XY{
-		xy.Add(XY{2, 0}),
-		xy.Add(XY{1, 1}),
-		xy.Add(XY{1, -1}),
-		xy.Add(XY{-2, 0}),
-		xy.Add(XY{-1, 1}),
-		xy.Add(XY{-1, -1}),
+		xy.Add(P(2, 0)),
+		xy.Add(P(1, 1)),
+		xy.Add(P(1, -1)),
+		xy.Add(P(-2, 0)),
+		xy.Add(P(-1, 1)),
+		xy.Add(P(-1, -1)),
 	}
 }
 

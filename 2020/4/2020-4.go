@@ -1,9 +1,10 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"regexp"
 	"strconv"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (

@@ -1,9 +1,10 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"slices"
 	"strings"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -39,7 +40,7 @@ func solve(p *Problem) {
 }
 
 func partOne(cups []int, curr int) string {
-	for i := 0; i < 100; i++ {
+	for range 100 {
 		curr = move(cups, curr)
 	}
 
@@ -60,7 +61,7 @@ func partTwo(cups []int, curr, last int) int {
 		last = i
 	}
 
-	for i := 0; i < 10_000_000; i++ {
+	for range 10_000_000 {
 		curr = move(cups, curr)
 	}
 	return cups[1] * cups[cups[1]]

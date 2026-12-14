@@ -50,5 +50,4 @@ func solve(p *Problem) {
 
 		p.PartTwo(last)
 	}
-
 }

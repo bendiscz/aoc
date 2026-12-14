@@ -23,7 +23,7 @@ func main() {
 }
 
 func solve(p *Problem) {
-	pos1, pos2, dir1, dir2 := XY{0, 0}, XY{0, 0}, PosX, XY{10, -1}
+	pos1, pos2, dir1, dir2 := XY0, XY0, PosX, P(10, -1)
 	for p.NextLine() {
 		var ch byte
 		var n int
@@ -59,12 +59,12 @@ func solve(p *Problem) {
 }
 
 func move(xy, dir XY, n int) XY {
-	return xy.Add(XY{dir.X * n, dir.Y * n})
+	return xy.Add(P(dir.X*n, dir.Y*n))
 }
 
 func rotate(dir XY, d int) XY {
 	for d > 0 {
-		dir = XY{-dir.Y, dir.X}
+		dir = P(-dir.Y, dir.X)
 		d -= 90
 	}
 	return dir

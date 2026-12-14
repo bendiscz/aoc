@@ -1,9 +1,10 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"maps"
 	"slices"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -51,7 +52,7 @@ func solve(p *Problem) {
 		}
 	}
 
-	for i := 0; i < 6; i++ {
+	for range 6 {
 		g1 = g1.step(false)
 		g2 = g2.step(true)
 	}

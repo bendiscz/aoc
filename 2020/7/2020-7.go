@@ -85,7 +85,7 @@ func checkBag(bags map[string]*bag, name string) bool {
 	if b.inspected {
 		return b.containsGold
 	}
-	for n, _ := range b.contents {
+	for n := range b.contents {
 		if n == "shiny gold" || checkBag(bags, n) {
 			b.containsGold = true
 		}

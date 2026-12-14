@@ -144,14 +144,14 @@ func (e edges) String() string {
 	str := strings.Builder{}
 	str.WriteByte('\n')
 	str.WriteByte(' ')
-	for x := 0; x < N; x++ {
+	for x := range N {
 		str.WriteByte(bitChar(e.t, x))
 	}
 	str.WriteByte('\n')
 
-	for y := 0; y < 10; y++ {
+	for y := range 10 {
 		str.WriteByte(bitChar(e.l, y))
-		for x := 0; x < 10; x++ {
+		for range 10 {
 			str.WriteByte(' ')
 		}
 		str.WriteByte(bitChar(e.r, y))
@@ -159,7 +159,7 @@ func (e edges) String() string {
 	}
 
 	str.WriteByte(' ')
-	for x := 0; x < N; x++ {
+	for x := range N {
 		ch := byte('.')
 		if e.b&(1<<x) != 0 {
 			ch = '#'
@@ -174,9 +174,8 @@ func (e edges) String() string {
 func bitChar(x uint16, shift int) byte {
 	if x&(1<<shift) == 0 {
 		return '.'
-	} else {
-		return '#'
 	}
+	return '#'
 }
 
 func (e edges) rotate() edges {
@@ -188,7 +187,7 @@ func (e edges) flip() edges {
 }
 
 func flip(x uint16) (y uint16) {
-	for i := 0; i < N; i++ {
+	for i := range N {
 		y |= ((x >> i) & 1) << (N - 1 - i)
 	}
 	return
@@ -233,7 +232,7 @@ func solve(p *Problem) {
 		e.g = grid{NewMatrix[cell](Square(N - 2))}
 		p.Scanf("Tile %d:", &t.id)
 
-		for y := 0; y < N; y++ {
+		for y := range N {
 			p.NextLine()
 			s := p.Line()
 
@@ -242,7 +241,7 @@ func solve(p *Problem) {
 				if y != 0 {
 					tb = &e.b
 				}
-				for x := 0; x < N; x++ {
+				for x := range N {
 					if s[x] == '#' {
 						*tb |= 1 << x
 					}
@@ -281,12 +280,12 @@ func solve(p *Problem) {
 	}
 
 	tg := &tileGrid{NewMatrix[tileCell](Square(n)), tiles, map[int]bool{}}
-	s1, _ = fill(tg, XY{0, 0})
+	s1, _ = fill(tg, XY0)
 	p.PartOne(s1)
 
 	g := grid{NewMatrix[cell](Square(n * (N - 2)))}
 	for xy := range tg.Dim.All() {
-		CopyGrid(g.SubGrid(XY{xy.X * (N - 2), xy.Y * (N - 2)}, XY{N - 2, N - 2}), tg.At(xy).e.g)
+		CopyGrid(g.SubGrid(P(xy.X*(N-2), xy.Y*(N-2)), P(N-2, N-2)), tg.At(xy).e.g)
 	}
 
 	findMonsters(g)
@@ -314,9 +313,9 @@ func fill(g *tileGrid, xy XY) (int, bool) {
 		return g.AtXY(0, 0).t.id * g.AtXY(g.Dim.X-1, 0).t.id * g.AtXY(0, g.Dim.Y-1).t.id * g.AtXY(g.Dim.X-1, g.Dim.Y-1).t.id, true
 	}
 
-	nxy := XY{xy.X + 1, xy.Y}
+	nxy := P(xy.X+1, xy.Y)
 	if nxy.X == g.Dim.X {
-		nxy = XY{0, xy.Y + 1}
+		nxy = P(0, xy.Y+1)
 	}
 
 	h, v := E, E

@@ -1,8 +1,9 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"math"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -32,9 +33,9 @@ func newPad(s string) pad {
 	f := SplitFieldsDelim(s, "|")
 	dx, dy := len(f[0]), len(f)
 	p := pad{keys: f, coords: map[byte]XY{}}
-	for y := 0; y < dy; y++ {
-		for x := 0; x < dx; x++ {
-			p.coords[p.keys[y][x]] = XY{X: x, Y: y}
+	for y := range dy {
+		for x := range dx {
+			p.coords[p.keys[y][x]] = P(x, y)
 		}
 	}
 	return p

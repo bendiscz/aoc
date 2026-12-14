@@ -38,7 +38,7 @@ func solve(p *Problem) {
 	start := XY0
 	for {
 		if x := strings.IndexAny(line, "^v<>"); x >= 0 {
-			start = XY{X: x, Y: g.Dim.Y}
+			start = P(x, g.Dim.Y)
 		}
 		ParseVectorFunc(g.AppendRow(), line, func(b byte) cell { return cell{ch: b} })
 		line, ok = c.ReadLine()

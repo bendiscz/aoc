@@ -38,7 +38,7 @@ func generateSecrets(sums map[diff]int, seed, n int) int {
 	x, prev, d := seed, seed%10, diff{}
 	seen := Set[diff]{}
 
-	for i := 0; i < n; i++ {
+	for i := range n {
 		x = next(x)
 		b := x % 10
 		copy(d[:], d[1:])

@@ -50,7 +50,7 @@ func (l line) fillH(g Grid[cell], o XY) {
 
 func solve(p *Problem) {
 	hs, vs := []line(nil), []line(nil)
-	water := XY{X: 500, Y: 0}
+	water := P(500, 0)
 	minXY, maxXY := MaxIntXY, MinIntXY
 	for p.NextLine() {
 		f := ParseInts(p.Line())
@@ -144,7 +144,7 @@ func spillDir(g grid, s *Stack[XY], x, y, d int) (int, bool) {
 		}
 		below := P(x, y+1)
 		if !g.Dim.HasInside(below) || g.At(below).ch == '.' || g.At(below).ch == '|' {
-			s.Push(XY{X: x, Y: y})
+			s.Push(P(x, y))
 			return x, true
 		}
 	}

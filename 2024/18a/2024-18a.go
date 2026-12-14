@@ -2,6 +2,7 @@ package main
 
 import (
 	_ "embed"
+
 	. "github.com/bendiscz/aoc/aoc"
 )
 
@@ -28,7 +29,7 @@ func solve(p *Problem) {
 	bs := []XY(nil)
 	for p.NextLine() {
 		f := ParseInts(p.Line())
-		xy := XY{X: f[0], Y: f[1]}
+		xy := P(f[0], f[1])
 		bs = append(bs, xy)
 		g.At(xy).blocked = true
 	}

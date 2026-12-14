@@ -29,7 +29,7 @@ func main() {
 }
 
 func solve(p *Problem) {
-	dim := XY{X: len(p.PeekLine())}
+	dim := P(len(p.PeekLine()), 0)
 	ant := map[byte][]XY{}
 	for p.NextLine() {
 		s := p.Line()
@@ -43,8 +43,8 @@ func solve(p *Problem) {
 
 	anti1, anti2 := map[XY]struct{}{}, map[XY]struct{}{}
 	for _, v := range ant {
-		for i := 0; i < len(v); i++ {
-			for j := 0; j < len(v); j++ {
+		for i := range v {
+			for j := range v {
 				if i == j {
 					continue
 				}

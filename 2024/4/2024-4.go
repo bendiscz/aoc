@@ -33,7 +33,7 @@ type grid struct {
 func solve(p *Problem) {
 	g := grid{NewMatrix[ByteCell](Rectangle(len(p.PeekLine()), 0))}
 	for p.NextLine() {
-		ParseVectorFunc(g.AppendRow(), p.Line(), func(b byte) ByteCell { return ByteCell{b} })
+		ParseVectorFunc(g.AppendRow(), p.Line(), func(b byte) ByteCell { return ByteCell{V: b} })
 	}
 
 	p.PartOne(countXmas(g))
@@ -59,7 +59,7 @@ func countXmas(g grid) int {
 
 func extractWord(g grid, xy XY, d XY) (string, bool) {
 	s := make([]byte, 4)
-	for i := 0; i < 4; i++ {
+	for i := range 4 {
 		if !g.Dim.HasInside(xy) {
 			return "", false
 		}
@@ -73,7 +73,7 @@ func countCross(g grid) int {
 	s := 0
 	for x := 1; x < g.Size().X-1; x++ {
 		for y := 1; y < g.Size().Y-1; y++ {
-			if checkCross(g, XY{x, y}) {
+			if checkCross(g, P(x, y)) {
 				s++
 			}
 		}

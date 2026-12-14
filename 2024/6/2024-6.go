@@ -1,8 +1,9 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"strings"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -43,11 +44,11 @@ type grid struct {
 
 func solve(p *Problem) {
 	g := &grid{NewMatrix[cell](Rectangle(len(p.PeekLine()), 0)), 1}
-	start := XY{X: -1, Y: -1}
+	start := P(-1, -1)
 	for p.NextLine() {
 		if start.X == -1 {
 			if i := strings.IndexByte(p.Line(), '^'); i >= 0 {
-				start = XY{X: i, Y: g.Size().Y}
+				start = P(i, g.Size().Y)
 			}
 		}
 		ParseVectorFunc(g.AppendRow(), p.Line(), func(b byte) cell { return cell{ch: b} })

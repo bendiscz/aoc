@@ -41,7 +41,7 @@ func solve(p *Problem) {
 
 	s1, s2 := 0, 0
 	g := &grid{NewMatrix[cell](g0.Dim.Add(Square(2)))}
-	CopyGrid(g.SubGrid(XY{1, 1}, g0.Dim), g0)
+	CopyGrid(g.SubGrid(P(1, 1), g0.Dim), g0)
 
 	for c := range g0.Dim.All() {
 		p1, p2 := count(g, c.Add(Square(1)))
@@ -88,12 +88,11 @@ func (p *perimeter) findNext(b, d XY) int {
 	if a[1] == -1 {
 		return a[0]
 	}
-	d = XY{-d.Y, d.X}
+	d = P(-d.Y, d.X)
 	if d == p.sides[a[0]].dir() {
 		return a[0]
-	} else {
-		return a[1]
 	}
+	return a[1]
 }
 
 func (p *perimeter) count() int {
@@ -153,13 +152,13 @@ func count(g *grid, c XY) (int, int) {
 			if nc.ch != ch {
 				switch d {
 				case NegY:
-					p.add(c, c.Add(XY{1, 0}))
+					p.add(c, c.Add(P(1, 0)))
 				case PosX:
-					p.add(c.Add(XY{1, 0}), c.Add(XY{1, 1}))
+					p.add(c.Add(P(1, 0)), c.Add(P(1, 1)))
 				case PosY:
-					p.add(c.Add(XY{1, 1}), c.Add(XY{0, 1}))
+					p.add(c.Add(P(1, 1)), c.Add(P(0, 1)))
 				case NegX:
-					p.add(c.Add(XY{0, 1}), c)
+					p.add(c.Add(P(0, 1)), c)
 				}
 			}
 		}

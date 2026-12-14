@@ -205,7 +205,7 @@ func (g *grid) parseRow(line string) {
 			m := &mob{
 				g:    g,
 				kind: line[x],
-				pos:  XY{X: x, Y: y},
+				pos:  P(x, y),
 				hp:   200,
 				ap:   3,
 			}

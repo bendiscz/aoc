@@ -46,7 +46,7 @@ func solve(p *Problem) {
 		if a, b, ok := solveAB(ax, ay, bx, by, px, py); ok && a <= 100 && b <= 100 {
 			s1 += 3*a + b
 		}
-		if a, b, ok := solveAB(ax, ay, bx, by, px+10000000000000, py+10000000000000); ok {
+		if a, b, ok := solveAB(ax, ay, bx, by, px+10_000_000_000_000, py+10_000_000_000_000); ok {
 			s2 += 3*a + b
 		}
 	}

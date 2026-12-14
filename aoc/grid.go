@@ -88,7 +88,7 @@ func (c XY) All() iter.Seq[XY] {
 	return func(yield func(XY) bool) {
 		for y := 0; y < c.Y; y++ {
 			for x := 0; x < c.X; x++ {
-				if !yield(XY{X: x, Y: y}) {
+				if !yield(XY{x, y}) {
 					return
 				}
 			}
@@ -116,7 +116,7 @@ func iterateGrid[T any](g Grid[T]) iter.Seq2[XY, *T] {
 		dim := g.Size()
 		for y := 0; y < dim.Y; y++ {
 			for x := 0; x < dim.X; x++ {
-				xy := XY{X: x, Y: y}
+				xy := XY{x, y}
 				if !yield(xy, g.At(xy)) {
 					return
 				}

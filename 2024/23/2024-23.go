@@ -2,10 +2,11 @@ package main
 
 import (
 	"cmp"
-	. "github.com/bendiscz/aoc/aoc"
 	"maps"
 	"slices"
 	"strings"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (

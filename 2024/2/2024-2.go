@@ -1,8 +1,9 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"slices"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -32,7 +33,7 @@ func solve(p *Problem) {
 			s1++
 			s2++
 		} else {
-			for s := 0; s < len(f); s++ {
+			for s := range f {
 				if check(slices.Delete(slices.Clone(f), s, s+1)) {
 					s2++
 					break

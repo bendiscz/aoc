@@ -1,8 +1,10 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
+	"slices"
 	"strings"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -72,8 +74,8 @@ func solve(p *Problem) {
 	xy1, xy2 := XY0, XY0
 	for p.NextLine() && p.Line() != "" {
 		if x := strings.IndexByte(p.Line(), '@'); x != -1 {
-			xy1 = XY{X: x, Y: g1.Dim.Y}
-			xy2 = XY{X: 2 * x, Y: g1.Dim.Y}
+			xy1 = P(x, g1.Dim.Y)
+			xy2 = P(2*x, g1.Dim.Y)
 		}
 
 		s := p.Line()
@@ -172,8 +174,7 @@ func pushTwo(g grid, xy, d XY) XY {
 		return xy
 	}
 
-	for i := len(boxes) - 1; i >= 0; i-- {
-		c1 := boxes[i]
+	for _, c1 := range slices.Backward(boxes) {
 		c2 := c1.Add(PosX)
 		g.At(c1.Add(d)).ch = '['
 		g.At(c2.Add(d)).ch = ']'

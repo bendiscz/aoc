@@ -1,10 +1,11 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"slices"
 	"strconv"
 	"strings"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -73,7 +74,7 @@ func solveQuine(prog []int) int {
 	// - before looping, the program shifts A, three bits to right
 
 	// seed 1st 11 bits
-	for a0 := 0; a0 < 2048; a0++ {
+	for a0 := range 2048 {
 		// the program ends with 0
 		if eval(body(prog), a0, 0, 0)[0] != 0 {
 			continue
@@ -92,7 +93,7 @@ func searchQuine(prog []int, pc, a0 int) (int, bool) {
 
 	a0 <<= 3
 	// try all next 3-bit variants
-	for x := 0; x < 8; x++ {
+	for x := range 8 {
 		a := a0 | x
 		out := eval(body(prog), a, 0, 0)
 		if out[0] != prog[pc] {

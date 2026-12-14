@@ -24,7 +24,7 @@ func solve(p *Problem) {
 	rs := []robot(nil)
 	for p.NextLine() {
 		f := ParseInts(p.Line())
-		rs = append(rs, robot{p: XY{f[0], f[1]}, v: XY{f[2], f[3]}})
+		rs = append(rs, robot{p: P(f[0], f[1]), v: P(f[2], f[3])})
 
 		x := Mod(f[0]+100*f[2], X)
 		y := Mod(f[1]+100*f[3], Y)
@@ -44,14 +44,14 @@ func solve(p *Problem) {
 	}
 	p.PartOne(q[0] * q[1] * q[2] * q[3])
 
-	for s2 := 0; s2 < 100_000; s2++ {
+	for s2 := range 100_000 {
 		g := NewMatrix[bool](Rectangle(X, Y))
 		for _, r := range rs {
 			x := Mod(r.p.X+s2*r.v.X, X)
 			y := Mod(r.p.Y+s2*r.v.Y, Y)
 			*g.AtXY(x, y) = true
 		}
-		for y := 0; y < Y; y++ {
+		for y := range Y {
 			if findLine(g.Row(y)) >= 14 {
 				p.PartTwo(s2)
 				PrintGridBool(g)

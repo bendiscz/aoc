@@ -104,7 +104,7 @@ func (r rescuer) Edges() []Edge {
 
 func solve(p *Problem) {
 	f := ParseInts(p.ReadAll())
-	g := newGrid(f[0], XY{X: f[1], Y: f[2]})
+	g := newGrid(f[0], P(f[1], f[2]))
 
 	s1 := 0
 	for xy := range g.target.Add(Square(1)).All() {

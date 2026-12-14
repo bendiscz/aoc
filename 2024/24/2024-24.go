@@ -2,10 +2,11 @@ package main
 
 import (
 	"fmt"
-	. "github.com/bendiscz/aoc/aoc"
 	"maps"
 	"slices"
 	"strings"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -207,7 +208,7 @@ func solvePartOne(c *circuit, wires map[string]bool) int {
 
 func solvePartTwo(c *circuit, wires map[string]bool) string {
 loop:
-	for iter := 0; iter < 1_000_000; iter++ {
+	for range 1_000_000 {
 		carry := ""
 		for i := 0; ; i++ {
 			x, y, z := wire("x", i), wire("y", i), wire("z", i)

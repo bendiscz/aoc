@@ -1,10 +1,11 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"math"
 	"slices"
 	"strings"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -115,10 +116,10 @@ func solve(p *Problem) {
 	start, end := XY0, XY0
 	for p.NextLine() {
 		if x := strings.IndexByte(p.Line(), 'S'); x >= 0 {
-			start = XY{X: x, Y: g.Dim.Y}
+			start = P(x, g.Dim.Y)
 		}
 		if x := strings.IndexByte(p.Line(), 'E'); x >= 0 {
-			end = XY{X: x, Y: g.Dim.Y}
+			end = P(x, g.Dim.Y)
 		}
 		ParseVectorFunc(g.AppendRow(), p.Line(), func(b byte) cell {
 			return cell{ch: b}

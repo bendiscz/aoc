@@ -50,10 +50,10 @@ func solve(p *Problem) {
 		s := p.Line()
 		for x := 0; x < g.Dim.X; x++ {
 			if s[x] == 'S' {
-				start = XY{X: x, Y: g.Dim.Y}
+				start = P(x, g.Dim.Y)
 			}
 			if s[x] == 'E' {
-				end = XY{X: x, Y: g.Dim.Y}
+				end = P(x, g.Dim.Y)
 			}
 		}
 		ParseVectorFunc(g.AppendRow(), s, func(b byte) cell { return cell{ch: b} })
@@ -111,7 +111,7 @@ func countCheats(g grid, best, save, cheat int) int {
 					continue
 				}
 
-				p2 := XY{X: x, Y: y}
+				p2 := P(x, y)
 				c2, d := g.At(p2), p2.Man(p)
 				if d < 2 || c2.l[1] == 0 {
 					continue

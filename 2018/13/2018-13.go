@@ -85,8 +85,8 @@ var dirs = [128]XY{
 	'^': NegY,
 }
 
-func left(d XY) XY  { return XY{X: d.Y, Y: -d.X} }
-func right(d XY) XY { return XY{X: -d.Y, Y: d.X} }
+func left(d XY) XY  { return P(d.Y, -d.X) }
+func right(d XY) XY { return P(-d.Y, d.X) }
 
 func solve(p *Problem) {
 	g := grid{NewMatrix[cell](Rectangle(len(p.PeekLine()), 0))}
@@ -97,7 +97,7 @@ func solve(p *Problem) {
 		for x := 0; x < g.Dim.X; x++ {
 			d := dirs[s[x]]
 			if d != XY0 {
-				carts = append(carts, &cart{at: XY{X: x, Y: y}, dir: d})
+				carts = append(carts, &cart{at: P(x, y), dir: d})
 				if d.X == 0 {
 					g.AtXY(x, y).ch = '|'
 				} else {

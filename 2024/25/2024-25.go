@@ -62,7 +62,7 @@ func parseShape(p *Problem) shape {
 	x, k, last := shape{}, 1, p.Line()
 	for p.NextLine() && p.Line() != "" {
 		s := p.Line()
-		for i := 0; i < len(x); i++ {
+		for i := range len(x) {
 			if x[i] == 0 && s[i] != last[i] {
 				x[i] = k
 			}
@@ -99,6 +99,5 @@ func solve(p *Problem) {
 		}
 	}
 	p.PartOne(s1)
-
 	p.PartTwo("Merry Christmas!")
 }

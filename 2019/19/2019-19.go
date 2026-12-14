@@ -80,7 +80,7 @@ func check(prog *intcode.Program, xy XY) bool {
 
 func nextScan(prog *intcode.Program, line scan) scan {
 	next := scan{y: line.y + 1}
-	c := XY{X: line.x0, Y: next.y}
+	c := P(line.x0, next.y)
 	for !check(prog, c) {
 		c.X++
 	}

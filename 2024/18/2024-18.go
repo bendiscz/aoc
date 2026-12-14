@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+
 	. "github.com/bendiscz/aoc/aoc"
 )
 
@@ -50,9 +51,8 @@ type cell struct {
 func (c cell) String() string {
 	if c.v {
 		return "#"
-	} else {
-		return "."
 	}
+	return "."
 }
 
 type grid struct {
@@ -93,7 +93,7 @@ func solve(p *Problem) {
 	bytes := []XY(nil)
 	for p.NextLine() {
 		f := ParseInts(p.Line())
-		bytes = append(bytes, XY{X: f[0], Y: f[1]})
+		bytes = append(bytes, P(f[0], f[1]))
 	}
 
 	for _, b := range bytes[:B] {

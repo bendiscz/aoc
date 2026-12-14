@@ -1,8 +1,9 @@
 package main
 
 import (
-	"github.com/bendiscz/aoc/aoc"
 	"testing"
+
+	"github.com/bendiscz/aoc/aoc"
 )
 
 func BenchmarkSolve(b *testing.B) {

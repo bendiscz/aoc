@@ -17,7 +17,7 @@ func TestBuffer(t *testing.T) {
 	}
 
 	v, w := 0, 0
-	for i := 0; i < 700; i++ {
+	for range 700 {
 		b.write(v)
 		v++
 	}
@@ -26,7 +26,7 @@ func TestBuffer(t *testing.T) {
 		t.Fatalf("b.len() = %#v; want %#v", got, want)
 	}
 
-	for i := 0; i < 1000; i++ {
+	for range 1000 {
 		b.write(v)
 		v++
 	}
@@ -35,7 +35,7 @@ func TestBuffer(t *testing.T) {
 		t.Fatalf("b.len() = %#v; want %#v", got, want)
 	}
 
-	for i := 0; i < 1600; i++ {
+	for range 1600 {
 		got, ok := b.read()
 		if !ok || got != w {
 			t.Fatalf("b.read() = %#v, %#v; want %#v, true", got, ok, w)
@@ -47,7 +47,7 @@ func TestBuffer(t *testing.T) {
 		t.Fatalf("b.len() = %#v; want %#v", got, want)
 	}
 
-	for i := 0; i < 2000; i++ {
+	for range 2000 {
 		b.write(v)
 		v++
 	}
@@ -56,7 +56,7 @@ func TestBuffer(t *testing.T) {
 		t.Fatalf("b.len() = %#v; want %#v", got, want)
 	}
 
-	for i := 0; i < 2100; i++ {
+	for range 2100 {
 		got, ok := b.read()
 		if !ok || got != w {
 			t.Fatalf("b.read() = %#v, %#v; want %#v, true", got, ok, w)

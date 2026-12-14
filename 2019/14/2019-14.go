@@ -2,8 +2,9 @@ package main
 
 import (
 	"cmp"
-	. "github.com/bendiscz/aoc/aoc"
 	"sort"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (

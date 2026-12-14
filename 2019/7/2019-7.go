@@ -1,9 +1,10 @@
 package main
 
 import (
+	"sync"
+
 	"github.com/bendiscz/aoc/2019/intcode"
 	. "github.com/bendiscz/aoc/aoc"
-	"sync"
 )
 
 const (
@@ -57,9 +58,7 @@ func amplify2(prog *intcode.Program, setting []int) int {
 	for i := range setting {
 		c := prog.Exec()
 		in, out := channels[i], channels[(i+1)%len(channels)]
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			defer close(out)
 			for c.State() != intcode.Exited {
 				value, ok := <-in
@@ -71,7 +70,7 @@ func amplify2(prog *intcode.Program, setting []int) int {
 					out <- value
 				}
 			}
-		}()
+		})
 	}
 
 	channels[0] <- 0

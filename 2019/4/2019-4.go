@@ -1,8 +1,9 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"strings"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -34,7 +35,7 @@ func solve(p *Problem) {
 
 func check(x int) (bool, bool) {
 	l, c, p1, p2 := 10, 1, false, false
-	for i := 0; i < 6; i++ {
+	for range 6 {
 		d := x % 10
 		x /= 10
 		if d > l {

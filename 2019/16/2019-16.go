@@ -84,7 +84,7 @@ func (s *signal) phase() {
 
 func (s *signal) eight() string {
 	b := [8]byte{}
-	for i := 0; i < len(b); i++ {
+	for i := range len(b) {
 		b[i] = byte('0' + s.v[i+s.o])
 	}
 	return string(b[:])
@@ -94,7 +94,7 @@ func solve(p *Problem) {
 	for p.NextLine() {
 		s1 := parseSignal1(p.Line())
 		s2 := parseSignal2(p.Line())
-		for n := 0; n < 100; n++ {
+		for range 100 {
 			s1.phase()
 			s2.phase()
 		}

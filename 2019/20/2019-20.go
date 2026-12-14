@@ -98,9 +98,8 @@ func findCode(m *maze, c0 XY) (string, bool, bool) {
 			outer := c2.X == 0 || c2.X == m.Dim.X-1 || c2.Y == 0 || c2.Y == m.Dim.Y-1
 			if d.X == 1 || d.Y == 1 {
 				return string([]byte{ch1, ch2}), outer, true
-			} else {
-				return string([]byte{ch2, ch1}), outer, true
 			}
+			return string([]byte{ch2, ch1}), outer, true
 		}
 	}
 	return "", false, false

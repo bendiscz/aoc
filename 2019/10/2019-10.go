@@ -2,9 +2,10 @@ package main
 
 import (
 	"cmp"
-	. "github.com/bendiscz/aoc/aoc"
 	"math"
 	"slices"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -80,7 +81,7 @@ func solve(p *Problem) {
 	})
 
 	r := -1
-	for i := 0; i < 200; i++ {
+	for range 200 {
 	loop:
 		for {
 			r = (r + 1) % len(rays)

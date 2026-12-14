@@ -43,7 +43,7 @@ func solve(p *Problem) {
 }
 
 func paint(prog *intcode.Program, panels map[XY]int) {
-	at, d := XY{}, NegY
+	at, d := XY0, NegY
 	c := prog.Exec()
 
 	for {
@@ -54,9 +54,9 @@ func paint(prog *intcode.Program, panels map[XY]int) {
 
 		panels[at] = out[0]
 		if out[1] == 0 {
-			d = XY{d.Y, -d.X}
+			d = P(d.Y, -d.X)
 		} else {
-			d = XY{-d.Y, d.X}
+			d = P(-d.Y, d.X)
 		}
 		at = at.Add(d)
 	}

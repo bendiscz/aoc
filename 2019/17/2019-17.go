@@ -1,11 +1,12 @@
 package main
 
 import (
-	"github.com/bendiscz/aoc/2019/intcode"
-	. "github.com/bendiscz/aoc/aoc"
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/bendiscz/aoc/2019/intcode"
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -123,7 +124,7 @@ func findPath(g grid, start XY) []string {
 				l = 0
 			}
 
-			right := XY{-dir.Y, dir.X}
+			right := P(-dir.Y, dir.X)
 			left := right.Neg()
 			if c2 = c.Add(right); g.Dim.HasInside(c2) && g.At(c2).ch != '.' {
 				prog = append(prog, "R")

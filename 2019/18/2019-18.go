@@ -203,8 +203,8 @@ func solvePartTwo(p *Problem, g grid) {
 
 	ns := [4]*net{}
 	ns[0] = makeNet(g.SubGrid(XY0, o.Add(Square(1))))
-	ns[1] = makeNet(g.SubGrid(XY{o.X, 0}, XY{g.Dim.X - o.X, o.Y + 1}))
-	ns[2] = makeNet(g.SubGrid(XY{0, o.Y}, XY{o.X + 1, g.Dim.Y - o.Y}))
+	ns[1] = makeNet(g.SubGrid(P(o.X, 0), P(g.Dim.X-o.X, o.Y+1)))
+	ns[2] = makeNet(g.SubGrid(P(0, o.Y), P(o.X+1, g.Dim.Y-o.Y)))
 	ns[3] = makeNet(g.SubGrid(o, g.Dim.Sub(o)))
 
 	t := traveler2{

@@ -1,8 +1,9 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"strings"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (

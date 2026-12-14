@@ -1,8 +1,9 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"math"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -30,9 +31,8 @@ type cell struct {
 func (c cell) String() string {
 	if c.v {
 		return "#"
-	} else {
-		return "."
 	}
+	return "."
 }
 
 type multigrid struct {
@@ -113,28 +113,28 @@ func (g *grid) count(xy XY) int {
 	}
 
 	if xy.X == 1 && xy.Y == 2 {
-		for y := 0; y < 5; y++ {
+		for y := range 5 {
 			if g.m.g[g.z+1].cell(0, y) {
 				s++
 			}
 		}
 	}
 	if xy.X == 3 && xy.Y == 2 {
-		for y := 0; y < 5; y++ {
+		for y := range 5 {
 			if g.m.g[g.z+1].cell(4, y) {
 				s++
 			}
 		}
 	}
 	if xy.X == 2 && xy.Y == 1 {
-		for x := 0; x < 5; x++ {
+		for x := range 5 {
 			if g.m.g[g.z+1].cell(x, 0) {
 				s++
 			}
 		}
 	}
 	if xy.X == 2 && xy.Y == 3 {
-		for x := 0; x < 5; x++ {
+		for x := range 5 {
 			if g.m.g[g.z+1].cell(x, 4) {
 				s++
 			}
@@ -167,7 +167,7 @@ func solve(p *Problem) {
 	m := newMultiGrid()
 	CopyGrid(newGrid(m, 0), g0)
 
-	for i := 0; i < 200; i++ {
+	for i := range 200 {
 		if i == 10 && p.Example() {
 			break
 		}

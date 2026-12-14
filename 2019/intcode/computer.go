@@ -2,11 +2,12 @@ package intcode
 
 import (
 	"fmt"
-	"github.com/bendiscz/aoc/aoc"
 	"maps"
 	"math"
 	"slices"
 	"strings"
+
+	"github.com/bendiscz/aoc/aoc"
 )
 
 type Program struct {

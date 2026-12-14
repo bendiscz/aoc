@@ -28,7 +28,7 @@ func solve(p *Problem) {
 			break
 		}
 		x, y, id := out[0], out[1], out[2]
-		screen[XY{x, y}] = id
+		screen[P(x, y)] = id
 		if id == 2 {
 			s1++
 		}
@@ -66,12 +66,12 @@ func solve(p *Problem) {
 		case x == -1 && y == 0:
 			s2 = id
 		case id == 3:
-			paddle = XY{x, y}
+			paddle = P(x, y)
 		case id == 4:
-			ball = XY{x, y}
+			ball = P(x, y)
 		}
 
-		if ball != (XY{}) {
+		if ball != XY0 {
 			switch {
 			case ball.X < paddle.X:
 				c.WriteInt(-1)
@@ -80,7 +80,7 @@ func solve(p *Problem) {
 			default:
 				c.WriteInt(0)
 			}
-			ball = XY{}
+			ball = XY0
 		}
 	}
 	p.PartTwo(s2)

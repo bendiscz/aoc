@@ -51,14 +51,14 @@ func solve(p *Problem) {
 				if m1 == m2 {
 					continue
 				}
-				for k := 0; k < 3; k++ {
+				for k := range 3 {
 					m1.v[k] += Sign(m2.p[k] - m1.p[k])
 				}
 			}
 		}
 
 		for _, m := range moons {
-			for k := 0; k < 3; k++ {
+			for k := range 3 {
 				m.p[k] += m.v[k]
 			}
 		}
@@ -67,7 +67,7 @@ func solve(p *Problem) {
 
 		done := true
 	loop:
-		for k := 0; k < 3; k++ {
+		for k := range 3 {
 			if periods[k] > 0 {
 				continue
 			}

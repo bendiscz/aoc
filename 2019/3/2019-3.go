@@ -1,8 +1,9 @@
 package main
 
 import (
-	. "github.com/bendiscz/aoc/aoc"
 	"math"
+
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -29,7 +30,7 @@ var dirs = []XY{
 
 func solve(p *Problem) {
 	wire := map[XY]int{}
-	xy, l := XY{}, 0
+	xy, l := XY0, 0
 	p.NextLine()
 	for _, f := range SplitFields(p.Line()) {
 		for d, n := dirs[f[0]], ParseInt(f[1:]); n > 0; n-- {
@@ -39,7 +40,7 @@ func solve(p *Problem) {
 		}
 	}
 
-	xy, l = XY{}, 0
+	xy, l = XY0, 0
 	d1, d2 := math.MaxInt, math.MaxInt
 	p.NextLine()
 	for _, f := range SplitFields(p.Line()) {

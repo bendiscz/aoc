@@ -3,10 +3,11 @@ package main
 import (
 	"bufio"
 	"fmt"
-	"github.com/bendiscz/aoc/2019/intcode"
-	. "github.com/bendiscz/aoc/aoc"
 	"os"
 	"strings"
+
+	"github.com/bendiscz/aoc/2019/intcode"
+	. "github.com/bendiscz/aoc/aoc"
 )
 
 const (
@@ -31,8 +32,8 @@ func solve(p *Problem) {
 		}
 
 		line := strings.TrimSpace(scanner.Text())
-		if strings.HasPrefix(line, "crack ") {
-			crack(comp, strings.TrimPrefix(line, "crack "))
+		if after, ok := strings.CutPrefix(line, "crack "); ok {
+			crack(comp, after)
 		} else {
 			comp.WriteLine(line)
 		}
@@ -57,8 +58,8 @@ func crack(comp *intcode.Computer, dir string) {
 		if !ok {
 			break
 		}
-		if strings.HasPrefix(line, "- ") {
-			items = append(items, strings.TrimPrefix(line, "- "))
+		if after, ok := strings.CutPrefix(line, "- "); ok {
+			items = append(items, after)
 		}
 	}
 

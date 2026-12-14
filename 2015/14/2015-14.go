@@ -35,9 +35,7 @@ func (d *deer) flyingAt(t int) bool {
 func distance(time, speed, flying, resting int) int {
 	d := time / (flying + resting)
 	r := time % (flying + resting)
-	if r > flying {
-		r = flying
-	}
+	r = min(r, flying)
 	return speed * (flying*d + r)
 }
 
@@ -57,7 +55,7 @@ func solve(p *Problem) {
 	}
 	p.PartOne(best)
 
-	for t := 0; t < TIME; t++ {
+	for t := range TIME {
 		m := 0
 		for _, d := range deers {
 			if d.flyingAt(t) {

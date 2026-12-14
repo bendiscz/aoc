@@ -20,8 +20,6 @@ func main() {
 	Run(year, day, example, solve)
 }
 
-// TODO(mbenda) p.LineBytes() - pouzit
-
 var dirs = map[byte]XY{
 	'^': PosY,
 	'v': NegY,

@@ -30,9 +30,8 @@ type operand struct {
 func parseOperand(s string) operand {
 	if s[0] >= 'a' && s[0] <= 'b' {
 		return operand{reg: int(s[0] - 'a')}
-	} else {
-		return operand{direct: true, value: ParseInt(s)}
 	}
+	return operand{direct: true, value: ParseInt(s)}
 }
 
 type instruction struct {
@@ -50,9 +49,8 @@ type cpu struct {
 func (c *cpu) lookup(op operand) int {
 	if op.direct {
 		return op.value
-	} else {
-		return c.reg[op.reg]
 	}
+	return c.reg[op.reg]
 }
 
 func (c *cpu) step(prog program) bool {

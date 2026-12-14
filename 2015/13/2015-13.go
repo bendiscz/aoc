@@ -34,11 +34,10 @@ type pair struct {
 }
 
 func pairOf(p1, p2 int) pair {
-	if p1 <= p2 {
-		return pair{p1, p2}
-	} else {
+	if p1 > p2 {
 		return pair{p2, p1}
 	}
+	return pair{p1, p2}
 }
 
 type graph struct {

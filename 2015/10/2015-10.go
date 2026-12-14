@@ -16,7 +16,7 @@ func main() {
 }
 
 func apply(seq []byte, times int) []byte {
-	for n := 0; n < times; n++ {
+	for range times {
 		var next []byte
 		last, run := byte(0), 0
 		for _, x := range seq {

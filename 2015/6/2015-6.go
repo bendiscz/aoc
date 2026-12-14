@@ -21,11 +21,10 @@ func main() {
 }
 
 func sort2(x, y int) (int, int) {
-	if x < y {
-		return x, y
-	} else {
+	if x > y {
 		return y, x
 	}
+	return x, y
 }
 
 func solve(p *Problem) {

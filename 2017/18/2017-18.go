@@ -44,9 +44,8 @@ func parseOp(s string) op {
 	r := int(s[0] - 'a')
 	if r >= 0 && r <= 26 {
 		return op{reg: r}
-	} else {
-		return op{reg: -1, val: ParseInt(s)}
 	}
+	return op{reg: -1, val: ParseInt(s)}
 }
 
 type inst struct {
@@ -148,9 +147,8 @@ func (c *cpu) send(x int) {
 func (c *cpu) lookup(x op) int {
 	if x.reg >= 0 {
 		return c.regs[x.reg]
-	} else {
-		return x.val
 	}
+	return x.val
 }
 
 func solve(p *Problem) {

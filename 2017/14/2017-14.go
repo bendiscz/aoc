@@ -29,21 +29,20 @@ type cell struct {
 func (c cell) String() string {
 	if c.used {
 		return "#"
-	} else {
-		return "."
 	}
+	return "."
 }
 
 func solve(p *Problem) {
 	seed := strings.TrimSpace(p.ReadAll())
 
-	g := NewMatrix[cell](XY{128, 128})
+	g := NewMatrix[cell](Rectangle(128, 128))
 	sum1 := 0
-	for i := 0; i < 128; i++ {
+	for i := range 128 {
 		row := hash(fmt.Sprintf("%s-%d", seed, i))
 		for j, b := range row {
 			sum1 += bits.OnesCount8(b)
-			for k := 0; k < 8; k++ {
+			for k := range 8 {
 				g.AtXY(8*j+k, i).used = (b & (0b10000000 >> k)) != 0
 			}
 		}
@@ -67,12 +66,12 @@ func hash(s string) []byte {
 	input := append([]byte(s), 17, 31, 73, 47, 23)
 
 	d := make([]byte, n)
-	for i := 0; i < n; i++ {
+	for i := range n {
 		d[i] = byte(i)
 	}
 
 	pos, skip := 0, 0
-	for k := 0; k < 64; k++ {
+	for range 64 {
 		for _, b := range input {
 			l := int(b)
 			for i := 0; i < l/2; i++ {
@@ -85,9 +84,9 @@ func hash(s string) []byte {
 	}
 
 	h := make([]byte, 16)
-	for i := 0; i < 16; i++ {
+	for i := range 16 {
 		x := byte(0)
-		for j := 0; j < 16; j++ {
+		for j := range 16 {
 			x = x ^ d[16*i+j]
 		}
 		h[i] = x
@@ -98,7 +97,7 @@ func hash(s string) []byte {
 
 func fill(g *Matrix[cell], x, y int) {
 	q := Queue[XY]{}
-	q.Push(XY{x, y})
+	q.Push(P(x, y))
 	for q.Len() > 0 {
 		xy := q.Pop()
 		g.At(xy).used = false

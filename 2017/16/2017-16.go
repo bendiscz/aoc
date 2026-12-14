@@ -47,7 +47,7 @@ func makePerm(n int) perm {
 
 func identityPerm(n int) perm {
 	p := makePerm(n)
-	for i := 0; i < n; i++ {
+	for i := range n {
 		p[i] = i
 	}
 	return p
@@ -55,22 +55,22 @@ func identityPerm(n int) perm {
 
 func (p perm) pow(n int) []int {
 	r := identityPerm(len(p))
-	for i := 0; i < len(p); i++ {
+	for i := range p {
 		r[i] = i
 	}
-	for n > 0 {
+
+	for q := p; n > 0; n >>= 1 {
 		if n&1 == 1 {
-			r = r.mul(p)
+			r = r.mul(q)
 		}
-		p = p.mul(p)
-		n >>= 1
+		q = q.mul(q)
 	}
 	return r
 }
 
 func (p perm) mul(q []int) perm {
 	c := makePerm(len(p))
-	for i := 0; i < len(p); i++ {
+	for i := range p {
 		c[i] = p[q[i]]
 	}
 	return c
@@ -118,7 +118,7 @@ func parseDance(s string, n int) *dance {
 		}
 	}
 
-	for i := 0; i < n; i++ {
+	for i := range n {
 		t[(i+shift)%n] = d.pos[i]
 	}
 	copy(d.pos, t)

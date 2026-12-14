@@ -22,9 +22,8 @@ type cell struct {
 func (c cell) String() string {
 	if c.v {
 		return SymbolFull
-	} else {
-		return SymbolEmpty
 	}
+	return SymbolEmpty
 }
 
 type grid = *Matrix[cell]
@@ -124,8 +123,8 @@ func find(g grid, mappings []mapping, x0, y0 int) (mapping, bool) {
 
 type transformer func(xy, dim XY) XY
 
-func rot(xy, dim XY) XY  { return XY{dim.Y - xy.Y - 1, xy.X} }
-func flip(xy, dim XY) XY { return XY{dim.X - xy.X - 1, xy.Y} }
+func rot(xy, dim XY) XY  { return P(dim.Y-xy.Y-1, xy.X) }
+func flip(xy, dim XY) XY { return P(dim.X-xy.X-1, xy.Y) }
 
 func matchesTransformed(g, p grid, x0, y0 int) bool {
 	return matches(g, p, x0, y0) ||

@@ -51,14 +51,14 @@ func part2(s string) string {
 	lengths = append(lengths, 17, 31, 73, 47, 23)
 
 	pos, skip := 0, 0
-	for i := 0; i < 64; i++ {
+	for range 64 {
 		round(list, lengths, &pos, &skip)
 	}
 
 	r := [32]byte{}
-	for i := 0; i < 16; i++ {
+	for i := range 16 {
 		x := 0
-		for j := 0; j < 16; j++ {
+		for j := range 16 {
 			x = x ^ list[16*i+j]
 		}
 		r[2*i], r[2*i+1] = Hex[x/16], Hex[x%16]
@@ -69,7 +69,7 @@ func part2(s string) string {
 
 func makeList(n int) []int {
 	list := make([]int, n)
-	for i := 0; i < n; i++ {
+	for i := range n {
 		list[i] = i
 	}
 	return list

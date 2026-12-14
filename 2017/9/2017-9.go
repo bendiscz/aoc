@@ -52,21 +52,21 @@ func (p *parser) parse(depth int) int {
 			p.gc++
 		}
 		return 0
-	} else {
-		// group
-		sum := depth
-		if n := p.nextByte(); n == '}' {
-			return sum
-		} else {
-			p.pushBack(n)
-		}
+	}
 
-		for {
-			sum += p.parse(depth + 1)
-			ch = p.nextByte()
-			if ch != ',' {
-				return sum
-			}
+	// group
+	sum := depth
+	if n := p.nextByte(); n == '}' {
+		return sum
+	} else {
+		p.pushBack(n)
+	}
+
+	for {
+		sum += p.parse(depth + 1)
+		ch = p.nextByte()
+		if ch != ',' {
+			return sum
 		}
 	}
 }

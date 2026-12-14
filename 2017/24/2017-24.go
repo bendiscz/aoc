@@ -49,9 +49,8 @@ func (p *port) strength() int {
 func (p *port) exit(t int) int {
 	if p.t1 == t {
 		return p.t2
-	} else {
-		return p.t1
 	}
+	return p.t1
 }
 
 type material struct {

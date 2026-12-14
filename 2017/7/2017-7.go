@@ -68,6 +68,9 @@ func solve(p *Problem) {
 			break
 		}
 	}
+	if root == nil {
+		panic("no root found")
+	}
 
 	p.PartOne(root.id)
 	if w, found := root.balance(); found {

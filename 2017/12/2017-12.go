@@ -37,7 +37,7 @@ func solve(p *Problem) {
 
 	groups := 1
 	for len(g) > 0 {
-		for start, _ := range g {
+		for start := range g {
 			fill(g, start)
 			groups++
 			break

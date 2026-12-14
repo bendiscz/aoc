@@ -38,17 +38,17 @@ func solve(p *Problem) {
 		w = max(w, len(s))
 		for x := 0; x < len(s); x++ {
 			if s[x] == '#' {
-				g1[XY{x, y}] = struct{}{}
-				g2[XY{x, y}] = infected
+				g1[P(x, y)] = struct{}{}
+				g2[P(x, y)] = infected
 			}
 		}
 		y++
 	}
 
-	start := XY{w / 2, y / 2}
+	start := P(w/2, y/2)
 
 	sum1, xy, d := 0, start, NegY
-	for i := 0; i < 10_000; i++ {
+	for range 10_000 {
 		if _, ok := g1[xy]; ok {
 			delete(g1, xy)
 			d = right(d)
@@ -62,7 +62,7 @@ func solve(p *Problem) {
 	p.PartOne(sum1)
 
 	sum2, xy, d := 0, start, NegY
-	for i := 0; i < 10_000_000; i++ {
+	for range 10_000_000 {
 		switch g2[xy] {
 		case clean:
 			d = left(d)
@@ -85,5 +85,5 @@ func solve(p *Problem) {
 	p.PartTwo(sum2)
 }
 
-func left(d XY) XY  { return XY{d.Y, -d.X} }
-func right(d XY) XY { return XY{-d.Y, d.X} }
+func left(d XY) XY  { return P(d.Y, -d.X) }
+func right(d XY) XY { return P(-d.Y, d.X) }

@@ -89,15 +89,15 @@ func findMinMax(pairs map[pair]int) int {
 		hist[p.ch2] = hist[p.ch2] + x
 	}
 
-	max, min := math.MinInt, math.MaxInt
+	hi, lo := math.MinInt, math.MaxInt
 	for _, x := range hist {
-		if x < min {
-			min = x
+		if x < lo {
+			lo = x
 		}
-		if x > max {
-			max = x
+		if x > hi {
+			hi = x
 		}
 	}
 
-	return (max - min + 2) / 2
+	return (hi - lo + 2) / 2
 }

@@ -43,7 +43,7 @@ func (p point) Edges() []Edge {
 	var edges []Edge
 	add := func(x, y int) {
 		edges = append(edges, Edge{V: point{
-			XY: XY{x, y},
+			XY: P(x, y),
 			g:  p.g,
 		}, W: p.g.w[x][y]})
 	}
@@ -87,14 +87,17 @@ func solve(p *Problem) {
 		}
 		y++
 	}
+	if g == nil {
+		return
+	}
 
-	path1 := ShortestPath(point{XY{0, 0}, g}, point{XY{g.d - 1, g.d - 1}, g})
+	path1 := ShortestPath(point{XY0, g}, point{P(g.d-1, g.d-1), g})
 	p.PartOne(path1.Cost)
 	//p.Printf("path: %+v", path1.Steps)
 
 	eg := newGrid(g.d * 5)
-	for x0 := 0; x0 < 5; x0++ {
-		for y0 := 0; y0 < 5; y0++ {
+	for x0 := range 5 {
+		for y0 := range 5 {
 			for x := 0; x < g.d; x++ {
 				for y := 0; y < g.d; y++ {
 					eg.w[x0*g.d+x][y0*g.d+y] = (g.w[x][y]+x0+y0-1)%9 + 1
@@ -103,6 +106,6 @@ func solve(p *Problem) {
 		}
 	}
 
-	path2 := ShortestPath(point{XY{0, 0}, eg}, point{XY{eg.d - 1, eg.d - 1}, g})
+	path2 := ShortestPath(point{XY0, eg}, point{P(eg.d-1, eg.d-1), g})
 	p.PartTwo(path2.Cost)
 }

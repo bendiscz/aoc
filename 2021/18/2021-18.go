@@ -188,10 +188,13 @@ func solve(p *Problem) {
 		}
 		sum.reduce()
 	}
+	if sum == nil {
+		return
+	}
 
 	p.PartOne(sum.magnitude())
 
-	max := math.MinInt
+	hi := math.MinInt
 	for i := 0; i < len(nums); i++ {
 		for j := 0; j < len(nums); j++ {
 			if i == j {
@@ -200,11 +203,11 @@ func solve(p *Problem) {
 			n := nums[i].copy().add(nums[j].copy())
 			n.reduce()
 			m := n.magnitude()
-			if m > max {
-				max = m
+			if m > hi {
+				hi = m
 			}
 		}
 	}
 
-	p.PartTwo(max)
+	p.PartTwo(hi)
 }

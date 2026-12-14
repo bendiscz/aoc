@@ -28,17 +28,15 @@ type link struct {
 func (l link) max() (int, int) {
 	if l.diff > 0 {
 		return 9 - l.diff, 9
-	} else {
-		return 9, 9 + l.diff
 	}
+	return 9, 9 + l.diff
 }
 
 func (l link) min() (int, int) {
 	if l.diff > 0 {
 		return 1, 1 + l.diff
-	} else {
-		return 1 - l.diff, 1
 	}
+	return 1 - l.diff, 1
 }
 
 func digit(x int) byte {
@@ -47,7 +45,7 @@ func digit(x int) byte {
 
 func readBlock(p *Problem, index int) block {
 	b := block{index: index}
-	for i := 0; i < 18; i++ {
+	for i := range 18 {
 		p.NextLine()
 		switch i {
 		case 5:
@@ -62,7 +60,7 @@ func readBlock(p *Problem, index int) block {
 func solve(p *Problem) {
 	var stack []block
 	var links []link
-	for i := 0; i < 14; i++ {
+	for i := range 14 {
 		b := readBlock(p, i)
 		if b.sub < 0 {
 			p := stack[len(stack)-1]
@@ -73,14 +71,14 @@ func solve(p *Problem) {
 		}
 	}
 
-	var max, min [14]byte
+	var hi, lo [14]byte
 	for _, l := range links {
-		max1, max2 := l.max()
-		max[l.i1], max[l.i2] = digit(max1), digit(max2)
-		min1, min2 := l.min()
-		min[l.i1], min[l.i2] = digit(min1), digit(min2)
+		hi1, hi2 := l.max()
+		hi[l.i1], hi[l.i2] = digit(hi1), digit(hi2)
+		lo1, lo2 := l.min()
+		lo[l.i1], lo[l.i2] = digit(lo1), digit(lo2)
 	}
 
-	p.PartOne(string(max[:]))
-	p.PartTwo(string(min[:]))
+	p.PartOne(string(hi[:]))
+	p.PartTwo(string(lo[:]))
 }

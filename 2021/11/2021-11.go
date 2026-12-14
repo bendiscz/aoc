@@ -30,16 +30,16 @@ func main() {
 type bottom [10][10]int
 
 func (b *bottom) glow() {
-	for x := 0; x < 10; x++ {
-		for y := 0; y < 10; y++ {
+	for x := range 10 {
+		for y := range 10 {
 			b[y][x]++
 		}
 	}
 }
 
 func (b *bottom) iterate() bool {
-	for x := 0; x < 10; x++ {
-		for y := 0; y < 10; y++ {
+	for x := range 10 {
+		for y := range 10 {
 			if b[y][x] > 9 {
 				b.flash(x, y)
 				return true
@@ -65,8 +65,8 @@ func (b *bottom) flash(x0, y0 int) {
 
 func (b *bottom) countFlashes() int {
 	count := 0
-	for x := 0; x < 10; x++ {
-		for y := 0; y < 10; y++ {
+	for x := range 10 {
+		for y := range 10 {
 			if b[y][x] == -1 {
 				count++
 				b[y][x] = 0

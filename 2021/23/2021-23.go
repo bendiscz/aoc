@@ -103,7 +103,7 @@ func (r *room) push(p pod) (int, bool) {
 	if !r.clean() || p.home() != r.id {
 		return 0, false
 	}
-	for i := 0; i < len(r.cell); i++ {
+	for i := range len(r.cell) {
 		if r.cell[i] == None {
 			r.cell[i] = p
 			return len(r.cell) - i, true
@@ -161,7 +161,7 @@ func (b *burrow) key() (k key) {
 	for _, c := range b.hall.cell {
 		k = k*5 + c.key()
 	}
-	for ri := 0; ri < len(b.room); ri++ {
+	for ri := range len(b.room) {
 		for _, c := range b.room[ri].cell {
 			k = k*5 + c.key()
 		}
@@ -180,7 +180,7 @@ func (b *burrow) done() bool {
 	if !b.hall.empty() {
 		return false
 	}
-	for i := 0; i < len(b.room); i++ {
+	for i := range len(b.room) {
 		if !b.room[i].clean() {
 			return false
 		}
@@ -189,7 +189,7 @@ func (b *burrow) done() bool {
 }
 
 func (b *burrow) steps() (s []*burrow) {
-	for hi := 0; hi < len(b.hall.cell); hi++ {
+	for hi := range len(b.hall.cell) {
 		if n := b.hall2room(hi); n != nil {
 			s = append(s, n)
 		}
@@ -198,7 +198,7 @@ func (b *burrow) steps() (s []*burrow) {
 		return
 	}
 
-	for ri := 0; ri < len(b.room); ri++ {
+	for ri := range len(b.room) {
 		if n := b.room2room(ri); n != nil {
 			s = append(s, n)
 		}
@@ -207,7 +207,7 @@ func (b *burrow) steps() (s []*burrow) {
 		return
 	}
 
-	for ri := 0; ri < len(b.room); ri++ {
+	for ri := range len(b.room) {
 		for hi := b.room[ri].hallEntry() - 1; hi >= 0 && b.hall.cell[hi] == None; hi-- {
 			if n := b.room2hall(ri, hi); n != nil {
 				s = append(s, n)
@@ -305,7 +305,7 @@ func (b *burrow) print() {
 		} else {
 			fmt.Printf("  #")
 		}
-		for ri := 0; ri < len(b.room); ri++ {
+		for ri := range len(b.room) {
 			fmt.Printf("%v#", b.room[ri].cell[i])
 		}
 		if i == 3 {
@@ -327,7 +327,7 @@ func (b *burrow) printPath() {
 
 func emptyBurrow() *burrow {
 	b := &burrow{}
-	for i := 0; i < len(b.room); i++ {
+	for i := range len(b.room) {
 		b.room[i].id = i
 	}
 	return b
@@ -355,7 +355,7 @@ var folded = [4][2]pod{{D, D}, {B, C}, {A, B}, {C, A}}
 
 func (b *burrow) unfold() *burrow {
 	n := *b
-	for ri := 0; ri < len(n.room); ri++ {
+	for ri := range len(n.room) {
 		cell := &n.room[ri].cell
 		cell[0] = cell[2]
 		cell[1] = folded[ri][0]
@@ -385,7 +385,7 @@ func search(start *burrow) *burrow {
 			q.Push(n)
 		}
 	}
-	return nil
+	panic("not found")
 }
 
 func solve(p *Problem) {

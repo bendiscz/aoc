@@ -2,7 +2,7 @@ package main
 
 import (
 	"log"
-	"sort"
+	"slices"
 	"strings"
 	"time"
 	"unicode"
@@ -64,8 +64,8 @@ func makePerms(perm [7]int, index int) {
 	}
 
 loop:
-	for d := 0; d < 7; d++ {
-		for i := 0; i < index; i++ {
+	for d := range 7 {
+		for i := range index {
 			if perm[i] == d {
 				continue loop
 			}
@@ -103,9 +103,7 @@ func mapDigit(digit string, perm [7]int) (int, bool) {
 		mapped = append(mapped, byte(d))
 	}
 
-	sort.Slice(mapped, func(i, j int) bool {
-		return mapped[i] < mapped[j]
-	})
+	slices.Sort(mapped)
 
 	x, ok := digits[string(mapped)]
 	return x, ok

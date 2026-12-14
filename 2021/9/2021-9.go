@@ -38,6 +38,9 @@ func solve(p *Problem) {
 		row := m.AppendRow()
 		ParseVectorFunc(row, p.Line(), func(ch byte) elem { return elem{height: ch - '0'} })
 	}
+	if m == nil {
+		return
+	}
 
 	lows, risk := find(m)
 
@@ -58,7 +61,7 @@ func solve(p *Problem) {
 func find(m *Matrix[elem]) (lows []XY, risk int) {
 	for x := 0; x < m.Dim.X; x++ {
 		for y := 0; y < m.Dim.Y; y++ {
-			c, l := XY{x, y}, m.AtXY(x, y).height
+			c, l := P(x, y), m.AtXY(x, y).height
 			if testLow(m, l, c.Add(PosX)) && testLow(m, l, c.Add(NegX)) && testLow(m, l, c.Add(PosY)) && testLow(m, l, c.Add(NegY)) {
 				risk += int(l + 1)
 				lows = append(lows, c)

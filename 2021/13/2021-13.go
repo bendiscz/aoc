@@ -101,7 +101,7 @@ func solve(p *Problem) {
 			break
 		}
 		x, y, _ := strings.Cut(p.Line(), ",")
-		s[XY{ParseInt(x), ParseInt(y)}] = struct{}{}
+		s[P(ParseInt(x), ParseInt(y))] = struct{}{}
 	}
 
 	for first := true; p.NextLine(); first = false {

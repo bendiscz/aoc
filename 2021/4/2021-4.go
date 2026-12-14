@@ -46,8 +46,8 @@ type board struct {
 }
 
 func (b *board) mark(num int) bool {
-	for r := 0; r < 5; r++ {
-		for c := 0; c < 5; c++ {
+	for r := range 5 {
+		for c := range 5 {
 			if b.num[r][c] != num {
 				continue
 			}
@@ -68,8 +68,8 @@ func (b *board) mark(num int) bool {
 
 func (b *board) score() int {
 	score := 0
-	for r := 0; r < 5; r++ {
-		for c := 0; c < 5; c++ {
+	for r := range 5 {
+		for c := range 5 {
 			if !b.hit[r][c] {
 				score += b.num[r][c]
 			}
@@ -81,17 +81,17 @@ func (b *board) score() int {
 func solve(p *Problem) {
 	var nums []int
 	p.NextLine()
-	for _, str := range strings.Split(p.Line(), ",") {
+	for str := range strings.SplitSeq(p.Line(), ",") {
 		nums = append(nums, ParseInt(str))
 	}
 
 	var boards []*board
 	for p.NextLine() {
 		b := &board{}
-		for r := 0; r < 5; r++ {
+		for r := range 5 {
 			p.NextLine()
 			f := strings.Fields(p.Line())
-			for c := 0; c < 5; c++ {
+			for c := range 5 {
 				b.num[r][c] = ParseInt(f[c])
 			}
 		}

@@ -123,9 +123,8 @@ func readContainer(b *bits) (sum int, results []int) {
 	l := b.read(1)
 	if l == 0 {
 		return readContainer0(b)
-	} else {
-		return readContainer1(b)
 	}
+	return readContainer1(b)
 }
 
 func readContainer0(b *bits) (sum int, results []int) {
@@ -141,7 +140,7 @@ func readContainer0(b *bits) (sum int, results []int) {
 
 func readContainer1(b *bits) (sum int, results []int) {
 	pl := b.read(11)
-	for i := 0; i < pl; i++ {
+	for range pl {
 		v, r := readPacket(b)
 		sum += v
 		results = append(results, r)

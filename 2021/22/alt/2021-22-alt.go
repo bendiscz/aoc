@@ -2,6 +2,7 @@ package alt
 
 import (
 	"math"
+	"slices"
 	"sort"
 	"sync"
 	"sync/atomic"
@@ -158,9 +159,9 @@ func computeLayer(boxes []box, sx *interval, sys, szs []*interval, volume *uint6
 		sort.Ints(axy)
 
 		for _, sz := range szs {
-			for i := len(axy) - 1; i >= 0; i-- {
-				if sz.has(axy[i]) {
-					if boxes[axy[i]].value {
+			for _, a := range slices.Backward(axy) {
+				if sz.has(a) {
+					if boxes[a].value {
 						v := sx.size() * sy.size() * sz.size()
 						atomic.AddUint64(volume, uint64(v))
 					}

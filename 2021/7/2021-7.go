@@ -23,31 +23,31 @@ func main() {
 
 func solve(p *Problem) {
 	var positions []int
-	max := 0
-	for _, str := range strings.Split(strings.TrimSpace(p.ReadAll()), ",") {
+	hi := 0
+	for str := range strings.SplitSeq(strings.TrimSpace(p.ReadAll()), ",") {
 		p := ParseInt(str)
 		positions = append(positions, ParseInt(str))
-		if p > max {
-			max = p
+		if p > hi {
+			hi = p
 		}
 	}
 
-	p.PartOne(solvePart(positions, max, func(d int) int { return d }))
-	p.PartTwo(solvePart(positions, max, func(d int) int { return (d + 1) * d / 2 }))
+	p.PartOne(solvePart(positions, hi, func(d int) int { return d }))
+	p.PartTwo(solvePart(positions, hi, func(d int) int { return (d + 1) * d / 2 }))
 }
 
-func solvePart(positions []int, max int, dist func(int) int) int {
-	min := math.MaxInt
-	for x := 0; x <= max; x++ {
+func solvePart(positions []int, hi int, dist func(int) int) int {
+	lo := math.MaxInt
+	for x := 0; x <= hi; x++ {
 		fuel := 0
 		for _, p := range positions {
 			d := Abs(x - p)
 			fuel += dist(d)
 		}
-		if fuel < min {
-			min = fuel
+		if fuel < lo {
+			lo = fuel
 		}
 	}
 
-	return min
+	return lo
 }

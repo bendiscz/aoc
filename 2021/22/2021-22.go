@@ -43,7 +43,7 @@ func (a axis) intersects(b axis) bool { return a.q >= b.p && a.p <= b.q }
 func (a axis) small() bool            { return a.p >= -50 && a.q <= 50 }
 
 func intersect(c1, c2 box) (box, bool) {
-	for i := 0; i < 3; i++ {
+	for i := range 3 {
 		if !c1.a[i].intersects(c2.a[i]) {
 			return box{}, false
 		}

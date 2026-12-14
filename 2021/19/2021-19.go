@@ -155,16 +155,16 @@ func solve(p *Problem) {
 		}
 	}
 
-	max := math.MinInt
+	hi := math.MinInt
 	for i := 0; i < len(boxes); i++ {
 		for j := 0; j < len(boxes); j++ {
 			d := boxes[i].offset.manhattan(boxes[j].offset)
-			if d > max {
-				max = d
+			if d > hi {
+				hi = d
 			}
 		}
 	}
 
 	p.PartOne(len(beacons))
-	p.PartTwo(max)
+	p.PartTwo(hi)
 }

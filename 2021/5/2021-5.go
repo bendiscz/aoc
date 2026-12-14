@@ -80,7 +80,6 @@ func solvePart(p *Problem, diag bool) int {
 func dir(a1, a2 int) int {
 	if a1 < a2 {
 		return 1
-	} else {
-		return -1
 	}
+	return -1
 }

@@ -31,7 +31,7 @@ type sea struct {
 }
 
 func (s sea) move() (moved bool) {
-	moved = s.moveEast() || moved
+	moved = s.moveEast()
 	moved = s.moveSouth() || moved
 	return
 }

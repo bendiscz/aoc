@@ -1,6 +1,8 @@
 package main
 
 import (
+	"strings"
+
 	. "github.com/bendiscz/aoc/aoc"
 )
 
@@ -79,13 +81,14 @@ func (img image) enhance(key string) image {
 }
 
 func solve(p *Problem) {
-	key := ""
+	var kb strings.Builder
 	for p.NextLine() {
 		if p.Line() == "" {
 			break
 		}
-		key += p.Line()
+		kb.WriteString(p.Line())
 	}
+	key := kb.String()
 
 	var img image
 	for p.NextLine() {
@@ -98,7 +101,7 @@ func solve(p *Problem) {
 		}
 	}
 
-	for i := 0; i < margin; i++ {
+	for range margin {
 		img.AppendRow()
 	}
 
@@ -106,7 +109,7 @@ func solve(p *Problem) {
 	img = img.enhance(key)
 	p.PartOne(img.count())
 
-	for i := 0; i < 48; i++ {
+	for range 48 {
 		img = img.enhance(key)
 	}
 	p.PartTwo(img.count())

@@ -101,7 +101,7 @@ func solve(p *Problem) {
 	for y := 0; y < g.Dim.Y; y++ {
 		inside := false
 		for x := 0; x < g.Dim.X; x++ {
-			xy := XY{x, y}
+			xy := P(x, y)
 			if border[xy] {
 				b := g.At(xy).val
 				if b == '|' || b == 'L' || b == 'J' {
@@ -128,7 +128,7 @@ func findStart(g grid) XY {
 	for y := 0; y < g.Dim.Y; y++ {
 		for x := 0; x < g.Dim.X; x++ {
 			if g.AtXY(x, y).val == 'S' {
-				return XY{x, y}
+				return P(x, y)
 			}
 		}
 	}
@@ -138,7 +138,7 @@ func findStart(g grid) XY {
 func move(g grid, xy, dir XY) (XY, XY, bool) {
 	xy2 := xy.Add(dir)
 	if !g.Dim.HasInside(xy2) {
-		return XY{}, XY{}, false
+		return XY0, XY0, false
 	}
 
 	ch := g.At(xy2).val
@@ -156,7 +156,7 @@ func move(g grid, xy, dir XY) (XY, XY, bool) {
 		case 'J':
 			dir = NegY
 		default:
-			return XY{}, XY{}, false
+			return XY0, XY0, false
 		}
 	case NegX:
 		switch ch {
@@ -167,7 +167,7 @@ func move(g grid, xy, dir XY) (XY, XY, bool) {
 		case 'L':
 			dir = NegY
 		default:
-			return XY{}, XY{}, false
+			return XY0, XY0, false
 		}
 	case PosY:
 		switch ch {
@@ -178,7 +178,7 @@ func move(g grid, xy, dir XY) (XY, XY, bool) {
 		case 'J':
 			dir = NegX
 		default:
-			return XY{}, XY{}, false
+			return XY0, XY0, false
 		}
 	case NegY:
 		switch ch {
@@ -189,7 +189,7 @@ func move(g grid, xy, dir XY) (XY, XY, bool) {
 		case '7':
 			dir = NegX
 		default:
-			return XY{}, XY{}, false
+			return XY0, XY0, false
 		}
 	}
 	return xy2, dir, true

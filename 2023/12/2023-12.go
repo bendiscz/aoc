@@ -44,7 +44,7 @@ func solve(p *Problem) {
 func unfold(mask string, parts []int) (string, []int) {
 	m := fmt.Sprintf("%s?%s?%s?%s?%s", mask, mask, mask, mask, mask)
 	p := make([]int, 5*len(parts))
-	for i := 0; i < 5; i++ {
+	for i := range 5 {
 		copy(p[i*len(parts):], parts)
 	}
 	return m, p
@@ -54,7 +54,7 @@ func compute(mask string, parts []int) int {
 	mask = mask + "."
 
 	d := make([][]int, len(parts)+1)
-	for i := 0; i < len(d); i++ {
+	for i := range d {
 		d[i] = make([]int, len(mask)+1)
 	}
 	d[0][0] = 1
@@ -67,7 +67,7 @@ func compute(mask string, parts []int) int {
 		s[i] = s[i-1] + parts[i-1] + 1
 	}
 
-	for i := 0; i < len(parts); i++ {
+	for i := range parts {
 		f := parts[i]
 		for j := s[i]; j < len(mask); j++ {
 			n := d[i][j]
@@ -76,7 +76,7 @@ func compute(mask string, parts []int) int {
 			}
 
 			matches := true
-			for k := 0; k < f; k++ {
+			for k := range f {
 				if mask[j+k] != '?' && mask[j+k] != '#' {
 					matches = false
 					break

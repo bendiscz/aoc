@@ -138,9 +138,8 @@ func rankHands(hands []*hand) int {
 		h1, h2 := hands[i], hands[j]
 		if h1.kind == h2.kind {
 			return h1.value < h2.value
-		} else {
-			return h1.kind < h2.kind
 		}
+		return h1.kind < h2.kind
 	})
 
 	rank := 0

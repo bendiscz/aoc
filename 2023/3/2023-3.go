@@ -46,7 +46,7 @@ type grid = Matrix[cell]
 
 func fill(n int) string {
 	b := []byte(nil)
-	for i := 0; i < n; i++ {
+	for range n {
 		b = append(b, '.')
 	}
 	return string(b)
@@ -64,7 +64,7 @@ func solve(p *Problem) {
 	var g *grid
 	for p.NextLine() {
 		if g == nil {
-			g = NewMatrix[cell](XY{len(p.Line()) + 2, 0})
+			g = NewMatrix[cell](P(len(p.Line())+2, 0))
 			ParseVectorFunc(g.AppendRow(), fill(g.Dim.X), parse)
 		}
 		ParseVectorFunc(g.AppendRow(), wrap(p.Line()), parse)
@@ -116,17 +116,17 @@ func countRow(g *grid, y int) (sum int) {
 }
 
 func checkSymbols(g *grid, n, x0, x1, y int) (ok bool) {
-	if checkSymbol(g, n, XY{x0 - 1, y}) {
+	if checkSymbol(g, n, P(x0-1, y)) {
 		ok = true
 	}
-	if checkSymbol(g, n, XY{x1 + 1, y}) {
+	if checkSymbol(g, n, P(x1+1, y)) {
 		ok = true
 	}
 	for x := x0 - 1; x <= x1+1; x++ {
-		if checkSymbol(g, n, XY{x, y - 1}) {
+		if checkSymbol(g, n, P(x, y-1)) {
 			ok = true
 		}
-		if checkSymbol(g, n, XY{x, y + 1}) {
+		if checkSymbol(g, n, P(x, y+1)) {
 			ok = true
 		}
 	}

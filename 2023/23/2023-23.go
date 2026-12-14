@@ -57,7 +57,7 @@ func solve(p *Problem) {
 		ParseVectorFunc(g.AppendRow(), p.Line(), func(b byte) cell { return cell{ch: b} })
 	}
 
-	start, end := XY{1, 0}, XY{g.Dim.X - 2, g.Dim.Y - 1}
+	start, end := P(1, 0), P(g.Dim.X-2, g.Dim.Y-1)
 
 	r1, _ := search1(g, start.Add(PosY), end, 1, map[XY]bool{start: true})
 	p.PartOne(r1)
@@ -141,7 +141,7 @@ func (v *vertex) connect(v2 *vertex, length int) {
 func (g grid) dirs(xy, dir XY) []XY {
 	dirs := make([]XY, 0, 4)
 	for _, d := range HVDirs {
-		if dir.Add(d) != (XY{0, 0}) && g.Dim.HasInside(xy.Add(d)) && g.At(xy.Add(d)).ch != '#' {
+		if dir.Add(d) != (XY0) && g.Dim.HasInside(xy.Add(d)) && g.At(xy.Add(d)).ch != '#' {
 			dirs = append(dirs, d)
 		}
 	}

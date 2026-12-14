@@ -91,7 +91,7 @@ func parseStep2(s string) step {
 
 func compute(steps []step) int {
 	area := 0
-	for b, i := (XY{}), 0; i < len(steps); i++ {
+	for b, i := XY0, 0; i < len(steps); i++ {
 		ps, s, ns := steps[(i-1+len(steps))%len(steps)], steps[i], steps[(i+1)%len(steps)]
 		d := s.d + (ps.dir.X*s.dir.Y-ps.dir.Y*s.dir.X+s.dir.X*ns.dir.Y-s.dir.Y*ns.dir.X)/2
 		b.X += d * s.dir.X

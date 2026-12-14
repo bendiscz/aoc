@@ -247,13 +247,13 @@ func solve(p *Problem) {
 	}
 	c.connect()
 
-	for i := 0; i < 1000; i++ {
+	for range 1000 {
 		c.pushButton()
 	}
 	p.PartOne(c.lowCount * c.highCount)
 
 	t1 := time.Now()
-	for i := 0; i < 1_000_000; i++ {
+	for range 1_000_000 {
 		c.pushButton()
 	}
 	p.Printf("%v", time.Since(t1))

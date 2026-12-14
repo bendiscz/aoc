@@ -184,7 +184,7 @@ func part2BruteForce2(in *input) int {
 			wg.Add(1)
 			go func(s, n int) {
 				seeds := make([]int, n)
-				for k := 0; k < n; k++ {
+				for k := range n {
 					seeds[k] = s + k
 				}
 

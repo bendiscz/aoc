@@ -46,7 +46,7 @@ type path struct {
 }
 
 func solve(p *Problem) {
-	g, start := grid{}, XY{}
+	g, start := grid{}, XY0
 	for p.NextLine() {
 		if g.Matrix == nil {
 			g.Matrix = NewMatrix[cell](Rectangle(len(p.Line()), 0))
@@ -54,7 +54,7 @@ func solve(p *Problem) {
 
 		i := strings.IndexByte(p.Line(), 'S')
 		if i >= 0 {
-			start = XY{i, g.Dim.Y}
+			start = P(i, g.Dim.Y)
 		}
 
 		ParseVectorFunc(g.AppendRow(), p.Line(), func(b byte) cell { return cell{plot: b != '#'} })
@@ -77,15 +77,15 @@ func solve(p *Problem) {
 	xm, ym := g.Dim.X-1, g.Dim.Y-1
 	offset, step := g.Dim.X/2+1, g.Dim.X
 
-	part2 := g.count(dist)                                         // origin
-	part2 += g.compute(XY{start.X, 0}, offset, step, dist, false)  // down
-	part2 += g.compute(XY{start.X, ym}, offset, step, dist, false) // up
-	part2 += g.compute(XY{0, start.Y}, offset, step, dist, false)  // right
-	part2 += g.compute(XY{xm, start.Y}, offset, step, dist, false) // left
-	part2 += g.compute(XY{0, 0}, 2*offset, step, dist, true)       // right down
-	part2 += g.compute(XY{xm, 0}, 2*offset, step, dist, true)      // left down
-	part2 += g.compute(XY{0, ym}, 2*offset, step, dist, true)      // right up
-	part2 += g.compute(XY{xm, ym}, 2*offset, step, dist, true)     // left up
+	part2 := g.count(dist)                                        // origin
+	part2 += g.compute(P(start.X, 0), offset, step, dist, false)  // down
+	part2 += g.compute(P(start.X, ym), offset, step, dist, false) // up
+	part2 += g.compute(P(0, start.Y), offset, step, dist, false)  // right
+	part2 += g.compute(P(xm, start.Y), offset, step, dist, false) // left
+	part2 += g.compute(P(0, 0), 2*offset, step, dist, true)       // right down
+	part2 += g.compute(P(xm, 0), 2*offset, step, dist, true)      // left down
+	part2 += g.compute(P(0, ym), 2*offset, step, dist, true)      // right up
+	part2 += g.compute(P(xm, ym), 2*offset, step, dist, true)     // left up
 
 	p.PartTwo(part2)
 }

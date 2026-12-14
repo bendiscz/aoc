@@ -74,20 +74,20 @@ func solve(p *Problem) {
 		ParseVectorFunc(g.AppendRow(), p.Line(), func(b byte) cell { return cell{value: b} })
 	}
 
-	p.PartOne(trace(g, ray{XY{-1, 0}, right}))
+	p.PartOne(trace(g, ray{P(-1, 0), right}))
 
 	best := math.MinInt
 	for x := 0; x < g.Dim.X; x++ {
 		g.clear()
-		best = max(best, trace(g, ray{XY{x, -1}, down}))
+		best = max(best, trace(g, ray{P(x, -1), down}))
 		g.clear()
-		best = max(best, trace(g, ray{XY{x, g.Dim.Y}, up}))
+		best = max(best, trace(g, ray{P(x, g.Dim.Y), up}))
 	}
 	for y := 0; y < g.Dim.Y; y++ {
 		g.clear()
-		best = max(best, trace(g, ray{XY{-1, y}, right}))
+		best = max(best, trace(g, ray{P(-1, y), right}))
 		g.clear()
-		best = max(best, trace(g, ray{XY{g.Dim.X, y}, left}))
+		best = max(best, trace(g, ray{P(g.Dim.X, y), left}))
 	}
 	p.PartTwo(best)
 }

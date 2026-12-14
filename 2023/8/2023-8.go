@@ -42,9 +42,8 @@ func (g graph) move(c string, d byte) string {
 	n := g[c]
 	if d == 'L' {
 		return n.l
-	} else {
-		return n.r
 	}
+	return n.r
 }
 
 func solve(p *Problem) {
@@ -72,7 +71,7 @@ func part1(path []byte, g graph) int {
 
 func part2(path []byte, g graph) int {
 	cs := []int(nil)
-	for n, _ := range g {
+	for n := range g {
 		if n[2] == 'A' {
 			cs = append(cs, detectCycle(g, n, path))
 		}

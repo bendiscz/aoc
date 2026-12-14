@@ -27,7 +27,7 @@ func solve(p *Problem) {
 	ds := ParseInts(p.ReadLine())
 
 	r1 := 1
-	for i := 0; i < len(ts); i++ {
+	for i := range ts {
 		r1 *= count2(ts[i], ds[i])
 	}
 	p.PartOne(r1)

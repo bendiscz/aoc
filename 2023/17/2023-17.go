@@ -55,33 +55,27 @@ func search(g grid, minLine, maxLine int) int {
 	})
 
 	h.Push(&path{
-		state: state{
-			dir:  PosX,
-			line: 1,
-		},
+		dir:  PosX,
+		line: 1,
 	})
 	h.Push(&path{
-		state: state{
-			dir:  PosY,
-			line: 1,
-		},
+		dir:  PosY,
+		line: 1,
 	})
 
 	visited := map[state]bool{}
 	for h.Len() > 0 {
 		pt := h.Pop()
 
-		if pt.line >= minLine && pt.pos == g.Dim.Sub(XY{1, 1}) {
+		if pt.line >= minLine && pt.pos == g.Dim.Sub(P(1, 1)) {
 			return pt.cost
 		}
 
 		if pos2 := pt.pos.Add(pt.dir); g.Dim.HasInside(pos2) && pt.line < maxLine {
 			next := path{
-				state: state{
-					pos:  pos2,
-					dir:  pt.dir,
-					line: pt.line + 1,
-				},
+				pos:  pos2,
+				dir:  pt.dir,
+				line: pt.line + 1,
 				cost: pt.cost + g.At(pos2).v,
 			}
 			if !visited[next.state] {
@@ -94,14 +88,12 @@ func search(g grid, minLine, maxLine int) int {
 			continue
 		}
 
-		left := XY{pt.dir.Y, -pt.dir.X}
+		left := P(pt.dir.Y, -pt.dir.X)
 		if pos2 := pt.pos.Add(left); g.Dim.HasInside(pos2) {
 			next := path{
-				state: state{
-					pos:  pos2,
-					dir:  left,
-					line: 1,
-				},
+				pos:  pos2,
+				dir:  left,
+				line: 1,
 				cost: pt.cost + g.At(pos2).v,
 			}
 			if !visited[next.state] {
@@ -110,14 +102,12 @@ func search(g grid, minLine, maxLine int) int {
 			}
 		}
 
-		right := XY{-pt.dir.Y, pt.dir.X}
+		right := P(-pt.dir.Y, pt.dir.X)
 		if pos2 := pt.pos.Add(right); g.Dim.HasInside(pos2) {
 			next := path{
-				state: state{
-					pos:  pos2,
-					dir:  right,
-					line: 1,
-				},
+				pos:  pos2,
+				dir:  right,
+				line: 1,
 				cost: pt.cost + g.At(pos2).v,
 			}
 			if !visited[next.state] {

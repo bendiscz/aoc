@@ -29,7 +29,7 @@ func solve(p *Problem) {
 		copy(a, seq)
 		sum1 += extrapolate(a)
 
-		for i := 0; i < len(seq); i++ {
+		for i := range seq {
 			a[i] = seq[len(seq)-i-1]
 		}
 		sum2 += extrapolate(a)

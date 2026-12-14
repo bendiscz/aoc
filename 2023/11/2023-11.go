@@ -48,7 +48,7 @@ func solve(p *Problem) {
 	for y := 0; p.NextLine(); y++ {
 		for x, ch := range p.LineBytes() {
 			if ch == '#' {
-				galaxies = append(galaxies, &galaxy{XY{x, y}})
+				galaxies = append(galaxies, &galaxy{P(x, y)})
 			}
 
 		}
@@ -102,7 +102,7 @@ func expand(ls []*line, f int, h bool) {
 
 func sumDists(gs []*galaxy) int {
 	sum := 0
-	for i := 0; i < len(gs); i++ {
+	for i := range gs {
 		for j := i + 1; j < len(gs); j++ {
 			sum += gs[i].dist(gs[j])
 		}

@@ -24,12 +24,12 @@ func main() {
 	Run(year, day, example, solve)
 }
 
-const max = 7
+const MAX = 7
 
 type state struct {
 	el byte
-	g  [max]byte
-	m  [max]byte
+	g  [MAX]byte
+	m  [MAX]byte
 }
 
 func parseInitState(p *Problem) (state, int) {
@@ -61,12 +61,12 @@ func parseInitState(p *Problem) (state, int) {
 func (s state) print(elems int) {
 	for f := byte(4); f > 0; f-- {
 		fmt.Printf("F%d ", f)
-		if s.el == byte(f) {
+		if s.el == f {
 			fmt.Printf("E  ")
 		} else {
 			fmt.Printf(".  ")
 		}
-		for i := 0; i < elems; i++ {
+		for i := range elems {
 			if s.g[i] == f {
 				fmt.Printf("%dG ", i)
 			} else {
@@ -88,7 +88,7 @@ func (s state) final() bool {
 		return false
 	}
 
-	for i := 0; i < max; i++ {
+	for i := range MAX {
 		if g := s.g[i]; g != 4 && g != 0 {
 			return false
 		}
@@ -101,12 +101,12 @@ func (s state) final() bool {
 }
 
 func (s state) possible() bool {
-	for i := 0; i < max; i++ {
+	for i := range MAX {
 		if s.m[i] == s.g[i] {
 			continue
 		}
 
-		for j := 0; j < max; j++ {
+		for j := range MAX {
 			if i != j && s.m[i] == s.g[j] {
 				return false
 			}
@@ -124,9 +124,8 @@ type item struct {
 func (i item) get(s *state) byte {
 	if i.chip {
 		return s.m[i.index]
-	} else {
-		return s.g[i.index]
 	}
+	return s.g[i.index]
 }
 
 func (i item) set(s *state, f byte) {
@@ -160,7 +159,7 @@ func (s state) move(from, to byte, i1, i2 item) (state, bool) {
 
 func (s state) moveAll(from, to byte, elems int) []state {
 	ns := []state(nil)
-	for i := 0; i < elems; i++ {
+	for i := range elems {
 		for j := i; j < elems; j++ {
 			if s2, ok := s.move(from, to, item{false, i}, item{false, j}); ok {
 				ns = append(ns, s2)

@@ -60,7 +60,7 @@ func solve(p *Problem) {
 	magic = ParseInt(p.Line())
 	walls = map[cell]bool{}
 
-	start, finish := cell{XY{1, 1}}, cell{XY{31, 39}}
+	start, finish := cell{P(1, 1)}, cell{P(31, 39)}
 
 	path := ShortestPath(start, finish)
 	p.PartOne(path.Cost)

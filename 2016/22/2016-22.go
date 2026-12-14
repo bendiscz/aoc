@@ -21,11 +21,12 @@ type node struct {
 }
 
 func (n node) String() string {
-	if n.used == 0 {
+	switch {
+	case n.used == 0:
 		return "_"
-	} else if n.blocked {
+	case n.blocked:
 		return "#"
-	} else {
+	default:
 		return "."
 	}
 }
@@ -40,11 +41,11 @@ func solve(p *Problem) {
 
 	const xn, yn = 35, 25
 	g := grid{NewMatrix[node](Rectangle(xn, yn))}
-	empty := XY{}
+	var empty XY
 
 	for p.NextLine() {
 		f := ParseUints(p.Line())
-		xy := XY{int(f[0]), int(f[1])}
+		xy := P(int(f[0]), int(f[1]))
 		*g.At(xy) = node{size: f[2], used: f[3]}
 
 		if f[3] == 0 {
@@ -67,7 +68,7 @@ func solve(p *Problem) {
 
 	//PrintGrid[node](g)
 
-	d := findPath(g, empty, XY{g.Dim.X - 2, 0})
+	d := findPath(g, empty, P(g.Dim.X-2, 0))
 	p.PartTwo(d + 1 + 5*(g.Dim.X-2))
 }
 

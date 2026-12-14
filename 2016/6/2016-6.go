@@ -44,11 +44,11 @@ func (h *hist) add(c byte) {
 }
 
 func (h *hist) max() byte {
-	max, hit := -1, byte(0)
+	m, hit := -1, byte(0)
 	for c := byte('a'); c <= 'z'; c++ {
 		i := c - 'a'
-		if h.count[i] > max {
-			max = h.count[i]
+		if h.count[i] > m {
+			m = h.count[i]
 			hit = c
 		}
 	}
@@ -56,11 +56,11 @@ func (h *hist) max() byte {
 }
 
 func (h *hist) min() byte {
-	min, hit := math.MaxInt, byte(0)
+	m, hit := math.MaxInt, byte(0)
 	for c := byte('a'); c <= 'z'; c++ {
 		i := c - 'a'
-		if h.count[i] > 0 && h.count[i] < min {
-			min = h.count[i]
+		if h.count[i] > 0 && h.count[i] < m {
+			m = h.count[i]
 			hit = c
 		}
 	}

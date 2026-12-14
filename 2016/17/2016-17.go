@@ -34,13 +34,13 @@ func solve(p *Problem) {
 		r1, r2 := "", 0
 
 		q := Queue[state]{}
-		q.Push(state{"", XY{}})
+		q.Push(state{"", P0})
 		for q.Len() > 0 {
 			s := q.Pop()
 			if !Square(4).HasInside(s.pos) {
 				continue
 			}
-			if s.pos == (XY{3, 3}) {
+			if s.pos == P(3, 3) {
 				if r1 == "" {
 					r1 = s.path
 				}

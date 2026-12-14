@@ -40,7 +40,7 @@ func solve(p *Problem) {
 		}
 		for x, b := range p.LineBytes() {
 			if b >= '0' && b <= '9' {
-				points[int(b-'0')] = XY{x, g.Dim.Y}
+				points[int(b-'0')] = P(x, g.Dim.Y)
 			}
 		}
 		ParseVectorFunc(g.AppendRow(), p.Line(), func(b byte) cell { return cell{b} })
@@ -48,7 +48,7 @@ func solve(p *Problem) {
 
 	n := len(points)
 	dist := NewMatrix[int](Square(n))
-	for i := 0; i < n; i++ {
+	for i := range n {
 		for j := i + 1; j < n; j++ {
 			d := shortestPath(g, points[i], points[j])
 			*dist.AtXY(i, j) = d

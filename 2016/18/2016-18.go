@@ -25,7 +25,7 @@ func solve(p *Problem) {
 	}
 
 	safe := 0
-	for i := 0; i < 400_000; i++ {
+	for i := range 400_000 {
 		if i == n {
 			p.PartOne(safe)
 		}

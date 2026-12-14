@@ -35,11 +35,11 @@ func (h *hist) add(c byte) {
 }
 
 func (h *hist) takeMax() byte {
-	max, hit := -1, '?'
+	m, hit := -1, '?'
 	for c := 'a'; c <= 'z'; c++ {
-		if h.count[c] > max {
+		if h.count[c] > m {
 			hit = c
-			max = h.count[c]
+			m = h.count[c]
 		}
 	}
 

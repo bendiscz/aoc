@@ -75,7 +75,7 @@ func md5sum(seed string, i int, two bool) []byte {
 	hash := md5.Sum(nil)
 
 	if two {
-		for j := 0; j < 2016; j++ {
+		for range 2016 {
 			md5.Reset()
 			_, _ = md5.Write([]byte(hex.EncodeToString(hash)))
 			hash = md5.Sum(hash[:0])

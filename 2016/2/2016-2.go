@@ -51,7 +51,7 @@ func (k keypad) key(c XY) byte {
 }
 
 func (k keypad) move(c XY, d byte) XY {
-	dim := XY{len(k[0]), len(k)}
+	dim := P(len(k[0]), len(k))
 	if a := c.Add(dirs[d]); dim.HasInside(a) && k.key(a) != 0 {
 		c = a
 	}
@@ -73,7 +73,7 @@ func solveKeypad(p *Problem, start XY, k keypad) string {
 }
 
 func solve(p *Problem) {
-	p.PartOne(solveKeypad(p, XY{1, 1}, keypad1))
+	p.PartOne(solveKeypad(p, P(1, 1), keypad1))
 	p.Reset()
-	p.PartTwo(solveKeypad(p, XY{0, 2}, keypad2))
+	p.PartTwo(solveKeypad(p, P(0, 2), keypad2))
 }

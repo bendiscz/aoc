@@ -69,9 +69,9 @@ func (g *grid) faces(x, y, z int, inside, outside byte) int {
 
 func (g *grid) count(inside, outside byte) int {
 	sum := 0
-	for x := 0; x < size; x++ {
-		for y := 0; y < size; y++ {
-			for z := 0; z < size; z++ {
+	for x := range size {
+		for y := range size {
+			for z := range size {
 				sum += g.faces(x, y, z, inside, outside)
 			}
 		}
@@ -101,8 +101,8 @@ func (g *grid) fill(x, y, z int) {
 }
 
 func (g *grid) fillAll() {
-	for p := 0; p < size; p++ {
-		for q := 0; q < size; q++ {
+	for p := range size {
+		for q := range size {
 			g.fill(p, q, 0)
 			g.fill(p, q, size-1)
 			g.fill(p, 0, q)

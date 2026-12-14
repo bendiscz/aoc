@@ -38,37 +38,40 @@ func solve(p *Problem) {
 		row := m.AppendRow()
 		ParseVectorFunc(row, p.Line(), func(ch byte) tree { return tree{height: int8(ch - '0')} })
 	}
+	if m == nil {
+		return
+	}
 
 	p.PartOne(countRows(m, 1) + countRows(m.Trans(), 2))
 
-	max := 0
+	hi := 0
 	for x := 0; x < m.Dim.X; x++ {
 		for y := 0; y < m.Dim.Y; y++ {
-			c := XY{x, y}
+			c := P(x, y)
 			score := countTrees(m, c, PosX) * countTrees(m, c, NegX) * countTrees(m, c, PosY) * countTrees(m, c, NegY)
-			if score > max {
-				max = score
+			if score > hi {
+				hi = score
 			}
 		}
 	}
-	p.PartTwo(max)
+	p.PartTwo(hi)
 }
 
 func countRows(g Grid[tree], mask byte) (count int) {
 	for y := 0; y < g.Size().Y; y++ {
 		row := g.Row(y)
-		for x, min := 0, int8(-1); x < row.Len(); x++ {
-			if row.At(x).height > min {
-				min = row.At(x).height
+		for x, lo := 0, int8(-1); x < row.Len(); x++ {
+			if row.At(x).height > lo {
+				lo = row.At(x).height
 				row.At(x).visible |= mask
 				if row.At(x).visible & ^mask == 0 {
 					count++
 				}
 			}
 		}
-		for x, min := row.Len()-1, int8(-1); x >= 0 && row.At(x).visible&mask == 0; x-- {
-			if row.At(x).height > min {
-				min = row.At(x).height
+		for x, lo := row.Len()-1, int8(-1); x >= 0 && row.At(x).visible&mask == 0; x-- {
+			if row.At(x).height > lo {
+				lo = row.At(x).height
 				row.At(x).visible |= mask
 				if row.At(x).visible & ^mask == 0 {
 					count++

@@ -85,11 +85,11 @@ func intersectLines(a1, a2, b1, b2 XY) (XY, bool) {
 	// c2 = b.x1 - b.y1
 	x := (a1.X + a1.Y + b1.X - b1.Y) / 2
 	if x < a1.X || x > a2.X || x < b1.X || x > b2.X {
-		return XY{}, false
+		return XY0, false
 	}
 
 	y := a1.X + a1.Y - x
-	return XY{x, y}, true
+	return P(x, y), true
 }
 
 func solve(p *Problem) {
@@ -104,7 +104,7 @@ func solve(p *Problem) {
 		m := p.Parse(`Sensor at x=(\d+), y=(\d+): closest beacon is at x=(-?\d+), y=(-?\d+)`)
 		sx, sy, bx, by := ParseInt(m[1]), ParseInt(m[2]), ParseInt(m[3]), ParseInt(m[4])
 		d := Abs(bx-sx) + Abs(by-sy)
-		sensors = append(sensors, sensor{XY{sx, sy}, d})
+		sensors = append(sensors, sensor{P(sx, sy), d})
 	}
 
 	intersections := map[XY]int{}

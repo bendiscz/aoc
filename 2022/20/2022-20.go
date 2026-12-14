@@ -98,7 +98,7 @@ func solve(p *Problem) {
 	}
 
 	reset(m)
-	for i := 0; i < 10; i++ {
+	for range 10 {
 		mixAll(m)
 	}
 	p.PartTwo(sum(n0))

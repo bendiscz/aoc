@@ -87,7 +87,7 @@ func solve(p *Problem) {
 		m := p.Parse(`^Valve ([A-Z]+) has flow rate=(\d+); tunnels? leads? to valves? (.*)$`)
 		n := g.node(m[1])
 		n.rate = ParseInt(m[2])
-		for _, name2 := range strings.Split(m[3], ", ") {
+		for name2 := range strings.SplitSeq(m[3], ", ") {
 			n2 := g.node(name2)
 			n.next = append(n.next, n2)
 		}
@@ -98,7 +98,7 @@ func solve(p *Problem) {
 	s0, s1, s2 := &states{}, &states{}, &states{}
 
 	rates, mm := [M]int{}, 1<<g.valves
-	for m := 0; m < mm; m++ {
+	for m := range mm {
 		rate := 0
 		for _, n := range g.nodes {
 			if n.mask&m != 0 {
@@ -108,10 +108,10 @@ func solve(p *Problem) {
 		rates[m] = rate
 	}
 
-	for t := 0; t < T1; t++ {
+	for t := range T1 {
 		for n := 0; n < len(g.nodes); n++ {
 			cn := g.nodes[n]
-			for m := 0; m < mm; m++ {
+			for m := range mm {
 				if cn.rate > 0 && (m&cn.mask) != 0 {
 					s1.update(n, m&^cn.mask, s0[n][m]+rates[m&^cn.mask])
 				}

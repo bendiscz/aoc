@@ -70,7 +70,6 @@ func solve(p *Problem) {
 func prio(ch byte) int {
 	if ch >= 'a' {
 		return int(ch - 'a' + 1)
-	} else {
-		return int(ch - 'A' + 27)
 	}
+	return int(ch - 'A' + 27)
 }

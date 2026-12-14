@@ -69,16 +69,16 @@ func solveOld(p *Problem) {
 
 	count := 0
 	for y := 0; y < g.size; y++ {
-		for x, min := 0, int8(-1); x < g.size; x++ {
-			if g.data[x][y].height > min {
-				min = g.data[x][y].height
+		for x, lo := 0, int8(-1); x < g.size; x++ {
+			if g.data[x][y].height > lo {
+				lo = g.data[x][y].height
 				g.data[x][y].vx = true
 				count++
 			}
 		}
-		for x, min := g.size-1, int8(-1); x >= 0 && !g.data[x][y].vx; x-- {
-			if g.data[x][y].height > min {
-				min = g.data[x][y].height
+		for x, lo := g.size-1, int8(-1); x >= 0 && !g.data[x][y].vx; x-- {
+			if g.data[x][y].height > lo {
+				lo = g.data[x][y].height
 				g.data[x][y].vx = true
 				count++
 			}
@@ -86,18 +86,18 @@ func solveOld(p *Problem) {
 	}
 
 	for x := 0; x < g.size; x++ {
-		for y, min := 0, int8(-1); y < g.size; y++ {
-			if g.data[x][y].height > min {
-				min = g.data[x][y].height
+		for y, lo := 0, int8(-1); y < g.size; y++ {
+			if g.data[x][y].height > lo {
+				lo = g.data[x][y].height
 				g.data[x][y].vy = true
 				if !g.data[x][y].vx {
 					count++
 				}
 			}
 		}
-		for y, min := g.size-1, int8(-1); y >= 0 && !g.data[x][y].vy; y-- {
-			if g.data[x][y].height > min {
-				min = g.data[x][y].height
+		for y, lo := g.size-1, int8(-1); y >= 0 && !g.data[x][y].vy; y-- {
+			if g.data[x][y].height > lo {
+				lo = g.data[x][y].height
 				g.data[x][y].vy = true
 				if !g.data[x][y].vx {
 					count++
@@ -108,15 +108,15 @@ func solveOld(p *Problem) {
 
 	p.PartOne(count)
 
-	max := 0
+	hi := 0
 	for x := 0; x < g.size; x++ {
 		for y := 0; y < g.size; y++ {
 			score := g.score(x, y)
-			if score > max {
-				max = score
+			if score > hi {
+				hi = score
 			}
 		}
 	}
 
-	p.PartTwo(max)
+	p.PartTwo(hi)
 }

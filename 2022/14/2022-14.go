@@ -83,23 +83,23 @@ func solve(p *Problem) {
 	var lines [][]XY
 	for p.NextLine() {
 		var line []XY
-		for _, s := range strings.Split(p.Line(), " -> ") {
+		for s := range strings.SplitSeq(p.Line(), " -> ") {
 			coords := ParseInts(s)
-			c := XY{coords[0], coords[1]}
+			c := P(coords[0], coords[1])
 			line = append(line, c)
-			p0 = XY{min(c.X, p0.X), min(c.Y, p0.Y)}
-			p1 = XY{max(c.X, p1.X), max(c.Y, p1.Y)}
+			p0 = P(min(c.X, p0.X), min(c.Y, p0.Y))
+			p1 = P(max(c.X, p1.X), max(c.Y, p1.Y))
 
 		}
 		lines = append(lines, line)
 	}
 
-	orig := XY{500, 0}
+	orig := P(500, 0)
 	p1.Y += 2
 	p0.X = min(orig.X-p1.Y, p0.X)
 	p1.X = max(orig.X+p1.Y, p1.X)
 
-	c0 := XY{p0.X, 0}
+	c0 := P(p0.X, 0)
 	d := p1.Sub(c0).Add(XY{1, 1})
 	orig = orig.Sub(c0)
 

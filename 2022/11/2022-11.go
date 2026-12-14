@@ -121,7 +121,7 @@ func solveGame(p *Problem, n int, part int) int {
 		relax = func(wl int) int { return wl % mod }
 	}
 
-	for i := 0; i < n; i++ {
+	for range n {
 		for _, m := range g.monkeys {
 			m.inspectAndThrow(relax)
 		}

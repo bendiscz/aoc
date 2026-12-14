@@ -54,7 +54,7 @@ const (
 
 func compareLists(x, y []any) order {
 	n := min(len(x), len(y))
-	for i := 0; i < n; i++ {
+	for i := range n {
 		o := compareValues(x[i], y[i])
 		if o != Unknown {
 			return o
@@ -90,9 +90,8 @@ func compareValues(x, y any) order {
 func valueAsList(x any) []any {
 	if n, ok := x.(float64); ok {
 		return []any{n}
-	} else {
-		return x.([]any)
 	}
+	return x.([]any)
 }
 
 func parse(s string) []any {

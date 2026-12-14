@@ -57,10 +57,10 @@ func solve(p *Problem) {
 		for x, ch := range []byte(p.Line()) {
 			if ch == 'S' {
 				ch = 'a'
-				s = XY{x, y}
+				s = P(x, y)
 			} else if ch == 'E' {
 				ch = 'z'
-				e = XY{x, y}
+				e = P(x, y)
 			}
 			*row.At(x) = ch
 		}

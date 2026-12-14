@@ -52,7 +52,7 @@ func initState(minutes int) state {
 }
 
 func (s state) build(b *blueprint, rt int, skip int16) state {
-	for i := 0; i < types; i++ {
+	for i := range types {
 		s.materials[i] += (skip+1)*s.robots[i] - b.costs[rt][i]
 	}
 	s.minutes -= skip + 1
@@ -62,7 +62,7 @@ func (s state) build(b *blueprint, rt int, skip int16) state {
 
 func (b *blueprint) search(s state, m *int16) {
 	built := false
-	for rt := 0; rt < types; rt++ {
+	for rt := range types {
 		if s.robots[rt] == b.limits[rt] {
 			continue
 		}
@@ -132,7 +132,7 @@ func solve(p *Problem) {
 			&b.costs[obsidian][ore], &b.costs[obsidian][clay],
 			&b.costs[geode][ore], &b.costs[geode][obsidian])
 
-		for i := 0; i < types; i++ {
+		for i := range types {
 			b.limits[ore] = max(b.limits[ore], b.costs[i][ore])
 		}
 		b.limits[clay] = b.costs[obsidian][clay]

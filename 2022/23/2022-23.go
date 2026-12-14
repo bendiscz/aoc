@@ -32,7 +32,7 @@ func main() {
 }
 
 func add(c XY, x, y int) XY {
-	return c.Add(XY{x, y})
+	return c.Add(P(x, y))
 }
 
 func iterate(elves map[XY]bool, dir int) bool {
@@ -44,7 +44,7 @@ loop:
 		if !n && !s && !w && !e && !ne && !nw && !se && !sw {
 			continue
 		}
-		for i := 0; i < 4; i++ {
+		for i := range 4 {
 			switch (dir + i) % 4 {
 			case 0:
 				if !n && !ne && !nw {
@@ -111,17 +111,17 @@ loop:
 }
 
 func bounds(elves map[XY]bool) (b0, b1 XY) {
-	b0, b1 = XY{math.MaxInt, math.MaxInt}, XY{math.MinInt, math.MinInt}
+	b0, b1 = P(math.MaxInt, math.MaxInt), P(math.MinInt, math.MinInt)
 	for c := range elves {
-		b0 = XY{min(b0.X, c.X), min(b0.Y, c.Y)}
-		b1 = XY{max(b1.X, c.X), max(b1.Y, c.Y)}
+		b0 = P(min(b0.X, c.X), min(b0.Y, c.Y))
+		b1 = P(max(b1.X, c.X), max(b1.Y, c.Y))
 	}
 	return
 }
 
 func count(elves map[XY]bool) int {
 	b0, b1 := bounds(elves)
-	d := b1.Sub(b0).Add(XY{1, 1})
+	d := b1.Sub(b0).Add(P(1, 1))
 	return d.X*d.Y - len(elves)
 }
 
@@ -130,7 +130,7 @@ func solve(p *Problem) {
 	for y := 0; p.NextLine(); y++ {
 		for x := 0; x < len(p.Line()); x++ {
 			if p.Line()[x] == '#' {
-				elves[XY{x, y}] = true
+				elves[P(x, y)] = true
 			}
 		}
 	}

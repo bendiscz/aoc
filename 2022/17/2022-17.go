@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"slices"
 
 	. "github.com/bendiscz/aoc/aoc"
 )
@@ -119,10 +120,10 @@ func (c *cave) save(r *rock, x0, y0 int) {
 }
 
 func (c *cave) print() {
-	for y := len(c.filled) - 1; y >= 0; y-- {
+	for _, v := range slices.Backward(c.filled) {
 		fmt.Print("|")
-		for x := 0; x < WC; x++ {
-			if c.filled[y][x] {
+		for x := range WC {
+			if v[x] {
 				fmt.Print("#")
 			} else {
 				fmt.Print(".")
@@ -136,7 +137,7 @@ func (c *cave) print() {
 func (c *cave) printTop() {
 	for y := len(c.filled) - 1; y >= max(0, len(c.filled)-9); y-- {
 		fmt.Print("|")
-		for x := 0; x < WC; x++ {
+		for x := range WC {
 			if c.filled[y][x] {
 				fmt.Print("#")
 			} else {

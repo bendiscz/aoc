@@ -50,6 +50,7 @@ const (
 
 func main() {
 	//Run(year, day, example, solve)
+	_ = example
 	Run(year, day, "", solve)
 }
 
@@ -71,15 +72,6 @@ func (d dir) rotateR() dir {
 }
 
 type coord int
-
-const (
-	posX coord = 1
-	negX coord = -1
-	posY coord = 2
-	negY coord = -2
-	posZ coord = 3
-	negZ coord = -3
-)
 
 type face struct {
 	side  coord
@@ -114,11 +106,6 @@ type cell struct {
 	tile tile
 }
 
-type surface struct {
-	*Matrix[cell]
-	size int
-}
-
 type board struct {
 	*Matrix[cell]
 }
@@ -133,7 +120,7 @@ var dirs = [...]XY{
 func (b board) findStart() XY {
 	for x := 0; x < b.Dim.X; x++ {
 		if b.AtXY(x, 0).tile == space {
-			return XY{x, 0}
+			return P(x, 0)
 		}
 	}
 	panic("no start tile found")
@@ -144,7 +131,7 @@ func (b board) move(c XY, d, n int) XY {
 	c0 := c
 	for n > 0 {
 		c = c.Add(dir)
-		c = XY{(c.X + b.Dim.X) % b.Dim.X, (c.Y + b.Dim.Y) % b.Dim.Y}
+		c = P((c.X+b.Dim.X)%b.Dim.X, (c.Y+b.Dim.Y)%b.Dim.Y)
 		t := b.At(c).tile
 		if t == void {
 			continue
@@ -246,9 +233,9 @@ func solve(p *Problem) {
 	for p.NextLine() && p.Line() != "" {
 		row := b.AppendRow()
 		ParseVectorMap(row, p.Line(), map[byte]cell{
-			' ': cell{void},
-			'.': cell{space},
-			'#': cell{wall},
+			' ': {void},
+			'.': {space},
+			'#': {wall},
 		})
 	}
 

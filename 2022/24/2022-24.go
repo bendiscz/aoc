@@ -61,23 +61,23 @@ type grid struct {
 }
 
 func (g grid) mod(c XY) XY {
-	return XY{(c.X + g.Dim.X) % g.Dim.X, (c.Y + g.Dim.Y) % g.Dim.Y}
+	return P((c.X+g.Dim.X)%g.Dim.X, (c.Y+g.Dim.Y)%g.Dim.Y)
 }
 
 func (g grid) tick() {
 	for x := 0; x < g.Dim.X; x++ {
 		for y := 0; y < g.Dim.Y; y++ {
-			c := XY{x, y}
-			if c2 := g.mod(c.Add(XY{0, 1})); g.Data[c2.Y][c2.X].wind&N != 0 {
+			c := P(x, y)
+			if c2 := g.mod(c.Add(PosY)); g.Data[c2.Y][c2.X].wind&N != 0 {
 				g.Data[c.Y][c.X].next |= N
 			}
-			if c2 := g.mod(c.Add(XY{0, -1})); g.Data[c2.Y][c2.X].wind&S != 0 {
+			if c2 := g.mod(c.Add(NegY)); g.Data[c2.Y][c2.X].wind&S != 0 {
 				g.Data[c.Y][c.X].next |= S
 			}
-			if c2 := g.mod(c.Add(XY{1, 0})); g.Data[c2.Y][c2.X].wind&W != 0 {
+			if c2 := g.mod(c.Add(PosX)); g.Data[c2.Y][c2.X].wind&W != 0 {
 				g.Data[c.Y][c.X].next |= W
 			}
-			if c2 := g.mod(c.Add(XY{-1, 0})); g.Data[c2.Y][c2.X].wind&E != 0 {
+			if c2 := g.mod(c.Add(NegX)); g.Data[c2.Y][c2.X].wind&E != 0 {
 				g.Data[c.Y][c.X].next |= E
 			}
 		}
@@ -98,7 +98,7 @@ type step struct {
 }
 
 func (g grid) search() (int, int) {
-	start, end := XY{0, -1}, XY{g.Dim.X - 1, g.Dim.Y}
+	start, end := P(0, -1), P(g.Dim.X-1, g.Dim.Y)
 	ns, n := 0, -1
 	v := map[step]bool{}
 	q := Queue[step]{}
@@ -162,8 +162,5 @@ func solve(p *Problem) {
 
 	n1, n2 := g.search()
 	p.PartOne(n1)
-
-	//os.Exit(1)
-
 	p.PartTwo(n2)
 }

@@ -53,7 +53,7 @@ func encode(n int) string {
 		s[i] = digits[(n+2)%5]
 		n = (n + 2) / 5
 	}
-	return string(s[i:len(s)])
+	return string(s[i:])
 }
 
 func solve(p *Problem) {

@@ -106,9 +106,9 @@ func solve(p *Problem) {
 	})
 	p.PartOne(total100000)
 
-	min, deleted := root.total-40000000, math.MaxInt
+	lo, deleted := root.total-40000000, math.MaxInt
 	root.traverse(func(d *dir) {
-		if d.total >= min && d.total < deleted {
+		if d.total >= lo && d.total < deleted {
 			deleted = d.total
 		}
 	})

@@ -118,7 +118,7 @@ func solve(p *Problem) {
 		m := p.Parse(`^Valve ([A-Z]+) has flow rate=(\d+); tunnels? leads? to valves? (.*)$`)
 		n := g.node(m[1])
 		n.rate = ParseInt(m[2])
-		for _, n2 := range strings.Split(m[3], ", ") {
+		for n2 := range strings.SplitSeq(m[3], ", ") {
 			n.next = append(n.next, g.node(n2))
 		}
 	}

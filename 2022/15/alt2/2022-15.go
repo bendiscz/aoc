@@ -127,13 +127,13 @@ func solve(d0 int, input string) int {
 
 func main() {
 	t0 := time.Now()
-	r := solve(max, input)
+	r := solve(MAX, input)
 	dt := time.Since(t0)
 	fmt.Printf("part two: %d\n", r)
 	fmt.Printf("time: %v\n", dt)
 }
 
-const max = 4000000
+const MAX = 4000000
 
 const input = `
 Sensor at x=3859432, y=2304903: closest beacon is at x=3677247, y=3140958

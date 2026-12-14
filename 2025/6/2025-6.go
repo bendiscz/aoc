@@ -60,7 +60,7 @@ func solve(p *Problem) {
 	slices.Reverse(rows2)
 
 	ops := SplitFields(p.Line())
-	for i := 0; i < len(ops); i++ {
+	for i := range ops {
 		op := ops[i]
 		s := 0
 		if op == "*" {
@@ -76,7 +76,7 @@ func solve(p *Problem) {
 		s1 += s
 	}
 
-	for i := 0; i < len(ops); i++ {
+	for i := range ops {
 		op := ops[i]
 		s := 0
 		if op == "*" {

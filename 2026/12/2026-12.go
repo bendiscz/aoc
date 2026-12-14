@@ -222,6 +222,7 @@ func solve(p *Problem) {
 		d1 = d2
 	}
 	p.PartOne(recursiveCross(s.rooms['T'].rec, s.mid, d1).cost[0][2] - 1)
+	p.PartTwo("Merry Christmas!")
 }
 
 func parseSchema(p *Problem) *schema {

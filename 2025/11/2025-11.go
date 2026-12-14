@@ -119,7 +119,7 @@ func (g *graph) rankNodes() {
 func (g *graph) computeConn() {
 	n := len(g.nodes)
 	conn := make([][]int, n)
-	for i := 0; i < n; i++ {
+	for i := range n {
 		conn[i] = make([]int, n)
 	}
 
@@ -129,9 +129,9 @@ func (g *graph) computeConn() {
 		}
 	}
 
-	for k := 0; k < n; k++ {
-		for i := 0; i < n; i++ {
-			for j := 0; j < n; j++ {
+	for k := range n {
+		for i := range n {
+			for j := range n {
 				conn[i][j] += conn[i][k] * conn[k][j]
 			}
 		}

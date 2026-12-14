@@ -29,7 +29,7 @@ func solve(p *Problem) {
 		b := []byte(l)
 
 		x1 := 0
-		for i := 0; i < len(b); i++ {
+		for i := range b {
 			for j := i + 1; j < len(b); j++ {
 				jolt := int(b[i]-'0')*10 + int(b[j]-'0')
 				x1 = max(x1, jolt)
@@ -37,7 +37,7 @@ func solve(p *Problem) {
 		}
 		s1 += x1
 
-		for i := 0; i < len(b); i++ {
+		for i := range b {
 			b[i] = b[i] - '0'
 		}
 

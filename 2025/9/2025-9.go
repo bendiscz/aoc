@@ -31,7 +31,7 @@ func solve(p *Problem) {
 	points := []XY(nil)
 	for p.NextLine() {
 		f := ParseInts(p.Line())
-		points = append(points, XY{f[0], f[1]})
+		points = append(points, P(f[0], f[1]))
 	}
 
 	for i := 0; i < len(points); i++ {
@@ -57,7 +57,7 @@ func checkInside(p1, p2 XY, pts []XY) bool {
 	ymin := min(p1.Y, p2.Y)
 	ymax := max(p1.Y, p2.Y)
 
-	for i := 0; i < len(pts); i++ {
+	for i := range pts {
 		l1, l2 := pts[i], pts[(i+1)%len(pts)]
 		if intersects(l1, l2, xmin, xmax, ymin, ymax) {
 			return false

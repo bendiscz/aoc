@@ -87,7 +87,7 @@ func newShape(g grid, index int) shape {
 
 	variants := []grid(nil)
 	g2 := Grid[cell](g)
-	for i := 0; i < 8; i++ {
+	for i := range 8 {
 		variants = append(variants, grid{CloneGrid(g2)})
 		g2 = g2.RotateL()
 		if i == 3 {

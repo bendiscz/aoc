@@ -33,7 +33,7 @@ func solve(p *Problem) {
 	}
 	p.PartOne(string(s1))
 
-	start += 100000000000000
+	start += 100_000_000_000_000
 	s2 := []byte(nil)
 	for i := start; i < start+length; i++ {
 		s2 = append(s2, find(seed, i))

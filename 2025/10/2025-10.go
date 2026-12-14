@@ -130,7 +130,7 @@ func eval(v variable, vals [N]int) float64 {
 	}
 
 	x := v.expr.b
-	for i := 0; i < N; i++ {
+	for i := range N {
 		x += v.expr.a[i] * float64(vals[i])
 	}
 	return x
